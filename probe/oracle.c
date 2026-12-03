@@ -199,7 +199,8 @@ static int serve(Compute *compute, Policy *policy)
                                (int)sel->extra[0], (int)sel->extra[1], (int)sel->extra[2],
                                req.source, req.list_choice && sel->count > 0);
         }
-        if (!write_exact(win, 2 * sizeof(*win)) ||
+        if (!write_exact(win, 2 * sizeof(*win)) || !write_exact(scores, 2 * sizeof(*scores)) ||
+            !write_exact(relative, 2 * sizeof(*relative)) ||
             !write_exact(logits, req.options * sizeof(*logits)))
             return 1;
     }

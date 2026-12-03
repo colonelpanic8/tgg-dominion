@@ -140,7 +140,7 @@ the server's runner (dominion-arena README, "External program agents"):
 name = "TGG Search"
 program = "external"
 command = "/nix/store/...-tgg-bot-0.1.0/bin/tgg-bot"
-args = ["--work", "/path/to/tgg-dominion", "--search-iterations", "400",
+args = ["--work", "/path/to/tgg-dominion", "--search-iterations", "800",
         "--state-dir", "/var/lib/dominion/games", "join"]
 ```
 
@@ -184,8 +184,9 @@ seats) buys Curses with $0 and scores −3–1 after 16 rounds of a Chapel/Witch
 TGG's Hard AI runs 800 MCTS iterations over that prior (`DomAIInitOne`, difficulty 2);
 its easier settings instead switch on fixed nudges applied after the prior
 (`FUN_00456720`: config 0x28 adds −999 to buying a Curse, 0x7c delays Victory cards,
-0x80/0x81 handicaps). The bridge applies the one of those that only removes a mistake: buying or gaining a
-Curse gets −999. The retired Python bridge's `--lookahead` tried a one-ply stand-in for the search: for each buy or
+0x80/0x81 handicaps; Hard has them all off). The policy-only bridge applies the one of
+those that only removes a mistake: buying or gaining a Curse gets −999. The search
+leaves it off, as Hard does. The retired Python bridge's `--lookahead` tried a one-ply stand-in for the search: for each buy or
 gain it can write down (the card into the discard pile, the pile one smaller, coins and
 buys spent), it asks the value head for the seat's win chance after it and takes the
 best, leaving Events and Projects to the policy. The value head barely tells those
@@ -197,24 +198,47 @@ outside QEMU against Arena's own engine.
 
 ### Search over Arena's engine
 
-`--search-iterations N --state-dir DIR` runs an AlphaZero-style PUCT search at every
-decision where the bridge would weigh more than one answer. It reads the game the
-server saved in DIR and samples `--search-worlds` worlds (default 8) the seat
-can't tell from the real one: within each of the seat's knowledge groups (cards it can't
-tell apart, e.g. the opponent's hand and deck, or its own deck) the identities are
-permuted, groups of one family pooled, in the game and in the knowledge alike, and the
-random generator is reseeded, so draws and shuffles inside the search are fresh. Each
-world gets its own thread and network process, and its tree holds Arena `Table`s
-stepped in-process, N/worlds iterations each;
-the answer with the most visits over all worlds is played.
+`--search-iterations N --state-dir DIR` runs TGG's own search, as its Hard AI does,
+at every decision where the bridge would weigh more than one answer; N is Hard's
+budget, 800. It is a port of `MCTS_CreateRoot`, `MCTS_Run`, `MCTS_MakeDecision`, the
+backup (`FUN_0044e0f4`) and `MCTS_ExtractBest`, with `DomAIInitOne`'s settings for
+difficulty 2 (`search::HARD`), read from the decompiled library:
 
-In the tree, a node's answers and priors are the bridge's own candidates and the softmax
-of TGG's policy scores; answers to decisions it settles by a fixed rule are branched
-with the rule's pick at prior 0.5. Leaves are valued by the value head (win0, win1),
-finished games by their outcome. Chains of decisions with one answer are stepped
-through. Exploration uses AlphaZero's schedule with TGG's c_base (19652) and c_init 0.6 (values run 0..1).
-Search runs in two-player games; with more players the policy plays. `DIR` may be
-`host:/path` to read a remote server's state over ssh.
+- One tree of information sets per game and seat, kept between the seat's decisions (a
+  node reached before is reused as the root, with its visits). A node is what the
+  searching seat knows at a decision, with who decides it; a move's edge leads to a
+  child per outcome it had, and its value is the children's, weighted by visits.
+- Each simulation starts from one of 75 worlds the seat can't tell from the real one
+  (TGG reseeds from 75 streams by simulation number), sampled from the server's saved
+  game: within each of the seat's knowledge groups (cards it can't tell apart, e.g. the
+  opponent's hand and deck, or its own deck) the identities are permuted, groups of one
+  family pooled, in the game and the knowledge alike, and the random generator is
+  reseeded, so draws and shuffles differ between worlds. An opponent's node has the
+  answers of every world it was reached in; a simulation picks among those its world
+  allows.
+- Selection is PUCT with c_base 19652 and c_init 0.8218 over the softmax of TGG's policy
+  scores. An unvisited answer starts at the node's value, less 0.2·√(prior already
+  visited) unless it has the highest prior. At the root an answer visited fewer than
+  √(2·prior·visits) times gets +1 (forced playouts). An answer whose every outcome is a
+  won ending gets +10/steps at the searcher's node and −1 at the opponent's. On turns
+  after the root's, only buying, trashing and gaining (hints 3, 7, 9, 12) are searched;
+  other decisions there take the highest prior.
+- A position's utility per seat is the network's win chance plus 0.09·asinh(its score
+  output), +0.1 for a certain win; a finished game's uses the VP margin to the leader
+  (or the leader's lead). Leaves are valued from the searching seat's view.
+- The budget is network evaluations: N·(1 + 4·0.35), at least two per answer, at most
+  three times that in simulations, and none beyond two per answer for a Way. Root
+  answers that can no longer catch the most visited one are pruned, and the search stops
+  once fewer than two remain. The answer played is the most visited (of the proven ones,
+  if any), ties to the better value.
+
+Where Arena differs from TGG's engine: candidates are the bridge's (fixed-rule
+decisions branched with the rule's pick at prior 0.5), and an opponent's priors come
+from the network on that opponent's view of the world, where TGG encodes its search from
+the searcher's. `--search-threads` (default 8) share the tree, each with its own
+network process, with a virtual loss on paths in flight; one thread searches exactly as
+TGG does, in order. Search runs in two-player games; with more players the policy plays.
+`DIR` may be `host:/path` to read a remote server's state over ssh.
 
 The search reads the server's saved game, so it runs only where the bridge can read the
 state directory, and its honesty rests on the permutation: the seat's groups, and so
@@ -225,10 +249,14 @@ than the seat knows.
 ### Test runs
 
 Against the policy alone on 8 random all-set kingdoms (seeds 2000–2007, seats
-alternating, 400 iterations over 8 worlds, about 3 s a decision on 24 cores): the first
-version (c_init 1.25, fixed-rule decisions not branched) went 5–3; with c_init 0.6 and
-those decisions branched it went 6–1 with a tie, by +23 VP a game on average. The Rust
-port, on the same seeds at about 1.2 s a decision, went 6–2.
+alternating): the earlier 8-world search (400 iterations over 8 worlds) went 5–3 in its
+first version (c_init 1.25, fixed-rule decisions not branched), 6–1 with a tie at c_init
+0.6 (+23 VP a game on average), and 6–2 after porting to Rust. The TGG Hard search port
+(800 evaluations, 75 sampled worlds in one shared tree, 8 threads) went 7–1 on the same
+8 seeds (+24.5 VP a game on average; 811 searched decisions, 190 overrides, no search
+errors, world mismatches, fallbacks or refused answers). On two Base kingdoms at $3 and
+$4 openings (4 positions), it picked the same opening buys as TGG's native
+`--search-opening` (Chapel/$3, Chapel/$4; Silver/$3, Militia/$4).
 
 Against Sol High (Arena's direct OpenAI agent, `gpt-6.2-sol` at high effort) through
 Arena's own runner, `tgg-bot` as an external agent at 400 iterations over 8 worlds went

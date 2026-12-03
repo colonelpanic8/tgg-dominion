@@ -1,7 +1,7 @@
 //! What the bridge considers at each decision and how TGG's policy scores it.
 
 use crate::encode::{ACTION, Position};
-use crate::oracle::{Scorer, Selection};
+use crate::oracle::{Net, Scorer, Selection};
 use crate::tables::Tables;
 use anyhow::{Result, anyhow, bail};
 use dominion_agent::{AgentOption, AgentView};
@@ -62,7 +62,8 @@ pub enum Decided {
         indices: Vec<Vec<u32>>,
         keys: Vec<Vec<OptionKey>>,
         scores: Vec<f32>,
-        win: [f32; 2],
+        net: Net,
+        hint: u32,
         best: usize,
     },
     Rule(Vec<u32>),
@@ -77,17 +78,36 @@ impl Decided {
     }
 }
 
-/// The answers search should consider, each with the policy's score, and the value
-/// head's (win0, win1) when the model was asked.
+/// The answers search should consider, each with the policy's score and a key that
+/// names it by its options (the same answer in another world has the same key), the
+/// network's outputs and the hint when the model was asked.
 pub struct Expansion {
     pub candidates: Vec<(Vec<u32>, f32)>,
-    pub win: Option<[f32; 2]>,
+    pub keys: Vec<String>,
+    pub net: Option<Net>,
+    pub hint: Option<u32>,
 }
 
 pub struct Policy<'t> {
     pub tables: &'t Tables,
     pub stats: BTreeMap<String, u64>,
     pub verbose: bool,
+    /// Never choose to buy or gain a Curse (TGG's guard for its easier settings,
+    /// `FUN_00456720` with config 0x28; Hard leaves it off).
+    pub curse_guard: bool,
+}
+
+fn option_key(o: &AgentOption) -> OptionKey {
+    (
+        o.action.clone(),
+        o.card.clone(),
+        o.zone.clone(),
+        o.label.clone(),
+    )
+}
+
+fn answer_key(keys: &[OptionKey]) -> String {
+    format!("{keys:?}")
 }
 
 fn source_hint(tables: &Tables, source: Option<&str>, purpose: &str) -> u32 {
@@ -281,6 +301,7 @@ impl<'t> Policy<'t> {
             tables,
             stats: BTreeMap::new(),
             verbose,
+            curse_guard: true,
         }
     }
 
@@ -329,9 +350,12 @@ impl<'t> Policy<'t> {
             for (options, min, max, kind) in groups {
                 out.extend(self.group(view, &options, min, max, &kind, scorer).answer());
             }
+            let key = Self::key_of(d, &out);
             return Expansion {
                 candidates: vec![(out, 0.0)],
-                win: None,
+                keys: vec![key],
+                net: None,
+                hint: None,
             };
         }
         let (options, min, max, kind) = &groups[0];
@@ -340,22 +364,28 @@ impl<'t> Policy<'t> {
                 indices,
                 keys,
                 scores,
-                win,
+                net,
+                hint,
                 ..
             } => {
                 let mut seen = HashSet::new();
                 let mut candidates = Vec::new();
+                let mut names = Vec::new();
                 for ((ix, mut key), score) in indices.into_iter().zip(keys).zip(scores) {
                     if !d.ordered {
                         key.sort_by_key(|k| format!("{k:?}"));
                     }
+                    let name = answer_key(&key);
                     if seen.insert(key) {
                         candidates.push((ix, score));
+                        names.push(name);
                     }
                 }
                 Expansion {
                     candidates,
-                    win: Some(win),
+                    keys: names,
+                    net: Some(net),
+                    hint: Some(hint),
                 }
             }
             Decided::Rule(indices) => {
@@ -376,23 +406,44 @@ impl<'t> Policy<'t> {
                             )
                         })
                         .collect();
+                    let keys = options
+                        .iter()
+                        .map(|o| answer_key(&[option_key(o)]))
+                        .collect();
                     return Expansion {
                         candidates,
-                        win: None,
+                        keys,
+                        net: None,
+                        hint: None,
                     };
                 }
+                let key = Self::key_of(d, &indices);
                 Expansion {
                     candidates: vec![(indices, 0.0)],
-                    win: None,
+                    keys: vec![key],
+                    net: None,
+                    hint: None,
                 }
             }
         }
     }
 
-    /// The value head's (win0, win1) for this view.
-    pub fn values(&mut self, view: &AgentView, scorer: &mut dyn Scorer) -> Result<[f32; 2]> {
+    fn key_of(d: &dominion_agent::AgentDecision, indices: &[u32]) -> String {
+        let mut keys: Vec<OptionKey> = indices
+            .iter()
+            .filter_map(|i| d.options.iter().find(|o| o.index == *i))
+            .map(option_key)
+            .collect();
+        if !d.ordered {
+            keys.sort_by_key(|k| format!("{k:?}"));
+        }
+        answer_key(&keys)
+    }
+
+    /// The network's outputs for this view.
+    pub fn values(&mut self, view: &AgentView, scorer: &mut dyn Scorer) -> Result<Net> {
         let p = Position::new(self.tables, view)?;
-        let (win, _) = scorer.score(
+        let (net, _) = scorer.score(
             &p.data,
             view.seat.unwrap_or(0),
             PLAY,
@@ -400,7 +451,7 @@ impl<'t> Policy<'t> {
             &[Selection::default()],
             false,
         )?;
-        Ok(win)
+        Ok(net)
     }
 
     fn group(
@@ -768,7 +819,7 @@ impl<'t> Policy<'t> {
             selections.push(s);
         }
         let source = position.source(view);
-        let (win, mut scores) = scorer.score(
+        let (net, mut scores) = scorer.score(
             &position.data,
             view.seat.unwrap_or(0),
             hint,
@@ -776,9 +827,7 @@ impl<'t> Policy<'t> {
             &selections,
             ordered,
         )?;
-        if hint == BUY || hint == GAIN {
-            // TGG's own guard for its easier settings (FUN_00456720, config 0x28): never
-            // choose to take a Curse.
+        if self.curse_guard && (hint == BUY || hint == GAIN) {
             for (i, choice) in choices.iter().enumerate() {
                 if choice
                     .iter()
@@ -797,25 +846,14 @@ impl<'t> Policy<'t> {
             .collect();
         let keys = choices
             .iter()
-            .map(|c| {
-                c.iter()
-                    .map(|&i| {
-                        let o = options[i];
-                        (
-                            o.action.clone(),
-                            o.card.clone(),
-                            o.zone.clone(),
-                            o.label.clone(),
-                        )
-                    })
-                    .collect()
-            })
+            .map(|c| c.iter().map(|&i| option_key(options[i])).collect())
             .collect();
         Ok(Decided::Model {
             indices,
             keys,
             scores,
-            win,
+            net,
+            hint,
             best,
         })
     }

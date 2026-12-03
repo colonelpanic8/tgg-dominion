@@ -168,8 +168,17 @@ impl Native {
     }
 }
 
+/// What `ComputeNet` says of a position, per seat: the chance of winning, the score
+/// output TGG's search squashes with asinh into its utility, and the relative output.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Net {
+    pub win: [f32; 2],
+    pub score: [f32; 2],
+    pub relative: [f32; 2],
+}
+
 pub trait Scorer {
-    /// The value head's (win0, win1) and a policy score per selection.
+    /// The network's outputs and a policy score per selection.
     fn score(
         &mut self,
         state: &[u8],
@@ -178,7 +187,7 @@ pub trait Scorer {
         source: u32,
         selections: &[Selection],
         list_choice: bool,
-    ) -> Result<([f32; 2], Vec<f32>)>;
+    ) -> Result<(Net, Vec<f32>)>;
 }
 
 pub struct Oracle {
@@ -222,7 +231,7 @@ impl Scorer for Oracle {
         source: u32,
         selections: &[Selection],
         list_choice: bool,
-    ) -> Result<([f32; 2], Vec<f32>)> {
+    ) -> Result<(Net, Vec<f32>)> {
         let mut wire = Vec::with_capacity(STATE_BYTES + 64 * selections.len() + 20);
         for v in [
             viewer as u32,
@@ -251,7 +260,7 @@ impl Scorer for Oracle {
             .write_all(&wire)
             .context("the oracle stopped reading")?;
         self.stdin.flush()?;
-        let mut reply = vec![0u8; (2 + selections.len()) * 4];
+        let mut reply = vec![0u8; (6 + selections.len()) * 4];
         self.stdout
             .read_exact(&mut reply)
             .map_err(|_| anyhow!("the oracle stopped before returning all scores"))?;
@@ -264,7 +273,12 @@ impl Scorer for Oracle {
         if !floats.iter().all(|f| f.is_finite()) {
             bail!("the oracle returned a non-finite score");
         }
-        Ok(([floats[0], floats[1]], floats[2..].to_vec()))
+        let net = Net {
+            win: [floats[0], floats[1]],
+            score: [floats[2], floats[3]],
+            relative: [floats[4], floats[5]],
+        };
+        Ok((net, floats[6..].to_vec()))
     }
 }
 

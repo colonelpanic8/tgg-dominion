@@ -40,12 +40,14 @@ struct BotArgs {
     work: Option<PathBuf>,
     #[arg(long, global = true)]
     verbose: bool,
-    /// PUCT iterations per decision over Arena's engine (needs --state-dir); 0: policy only
+    /// TGG's search target per decision, in network evaluations (Hard: 800; needs
+    /// --state-dir); 0: policy only
     #[arg(long, global = true, default_value_t = 0)]
     search_iterations: u32,
-    /// Sampled worlds the iterations are split over, one thread and network process each
+    /// Threads sharing the search tree, one network process each (1 searches exactly as
+    /// TGG does; more add a virtual loss to paths in flight)
     #[arg(long, global = true, default_value_t = 8)]
-    search_worlds: usize,
+    search_threads: usize,
     /// The Arena server's state directory, or host:/path to read it over ssh
     #[arg(long, global = true)]
     state_dir: Option<String>,
@@ -90,6 +92,9 @@ enum Cmd {
         a_name: String,
         #[arg(long, default_value = "b")]
         b_name: String,
+        /// Another tgg-bot for side B (another build); else this one
+        #[arg(long)]
+        b_exe: Option<PathBuf>,
         #[arg(long, default_value_t = 8)]
         games: u32,
         #[arg(long, default_value_t = 2)]
@@ -125,8 +130,11 @@ impl Bot {
             (n, Some(dir)) => Some(Search::new(
                 native.clone(),
                 StateDir::parse(dir),
-                n,
-                args.search_worlds,
+                search::Config {
+                    iterations: n,
+                    ..search::HARD
+                },
+                args.search_threads,
                 args.verbose,
             )),
         };
@@ -277,6 +285,7 @@ fn run_match(cli_bot: &BotArgs, cmd: &Cmd) -> Result<()> {
         b,
         a_name,
         b_name,
+        b_exe,
         games,
         parallel,
         seed,
@@ -319,7 +328,11 @@ fn run_match(cli_bot: &BotArgs, cmd: &Cmd) -> Result<()> {
                     for (seat, token) in tokens.iter().enumerate() {
                         let flags = if (seat == 0) != flip { a } else { b };
                         let log = std::fs::File::create(out.join(format!("{game}-seat{seat}.log")))?;
-                        let mut cmd = Command::new(&exe);
+                        let side_b = (seat == 0) == flip;
+                        let mut cmd = Command::new(match b_exe {
+                            Some(b) if side_b => b,
+                            _ => &exe,
+                        });
                         cmd.args(flags.split_whitespace());
                         if let Some(w) = &cli_bot.work {
                             cmd.arg("--work").arg(w);
@@ -371,13 +384,17 @@ impl Scorer for Recorder {
         source: u32,
         selections: &[Selection],
         list_choice: bool,
-    ) -> Result<([f32; 2], Vec<f32>)> {
+    ) -> Result<(oracle::Net, Vec<f32>)> {
         self.calls.push(json!({
             "state": oracle::hex(state), "viewer": viewer, "hint": hint, "source": source,
             "list": list_choice,
             "selections": selections.iter().map(|s| json!([s.cards, s.oks, s.name, s.number, s.place])).collect::<Vec<_>>(),
         }));
-        Ok(([0.5, 0.5], vec![0.0; selections.len()]))
+        let net = oracle::Net {
+            win: [0.5, 0.5],
+            ..Default::default()
+        };
+        Ok((net, vec![0.0; selections.len()]))
     }
 }
 
