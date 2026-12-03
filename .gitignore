@@ -1,0 +1,24 @@
+# Only this project's own code and tables are kept. Everything else here (the app's
+# extracted network, decompiled functions, native dumps, logs and runs) stays local.
+/*
+!/.gitignore
+!/flake.nix
+!/flake.lock
+!/README.md
+!/build_probe.sh
+!/run_probe.py
+!/extract_weights.py
+!/verify.py
+!/probe/
+/probe/*
+!/probe/*.c
+!/probe/*.h
+!/probe/*.S
+!/probe/stubs/
+!/tables/
+!/tgg/
+/tgg/target/
+!/analysis/
+/analysis/*
+!/analysis/*.py
+!/scripts/

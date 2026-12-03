@@ -1,0 +1,5959 @@
+{
+ "Abandoned Mine": {
+  "id": 2340,
+  "ident": 2340,
+  "props": 65536,
+  "tgg": "abandoned_mine",
+  "types": 32772
+ },
+ "Abundance": {
+  "id": 4372,
+  "ident": 4372,
+  "props": 0,
+  "tgg": "abundance",
+  "types": 130
+ },
+ "Academy": {
+  "id": 3623,
+  "ident": 3623,
+  "props": 0,
+  "tgg": "academy",
+  "types": 134217728
+ },
+ "Acolyte": {
+  "id": 4123,
+  "ident": 4121,
+  "props": 65537,
+  "tgg": "acolyte",
+  "types": 4
+ },
+ "Acting Troupe": {
+  "id": 3587,
+  "ident": 3587,
+  "props": 0,
+  "tgg": "acting_troupe",
+  "types": 4
+ },
+ "Advance": {
+  "id": 3104,
+  "ident": 3104,
+  "props": 0,
+  "tgg": "advance",
+  "types": 1024
+ },
+ "Adventurer": {
+  "id": 543,
+  "ident": 543,
+  "props": 0,
+  "tgg": "adventurer",
+  "types": 4
+ },
+ "Advisor": {
+  "id": 2564,
+  "ident": 2564,
+  "props": 0,
+  "tgg": "advisor",
+  "types": 4
+ },
+ "Alchemist": {
+  "id": 1287,
+  "ident": 1287,
+  "props": 0,
+  "tgg": "alchemist",
+  "types": 4
+ },
+ "Alley": {
+  "id": 4612,
+  "ident": 4612,
+  "props": 4096,
+  "tgg": "alley",
+  "types": 4
+ },
+ "Alliance": {
+  "id": 3888,
+  "ident": 3888,
+  "props": 0,
+  "tgg": "alliance",
+  "types": 1024
+ },
+ "Alms": {
+  "id": 2846,
+  "ident": 2846,
+  "props": 0,
+  "tgg": "alms",
+  "types": 1024
+ },
+ "Altar": {
+  "id": 2337,
+  "ident": 2337,
+  "props": 0,
+  "tgg": "altar",
+  "types": 4
+ },
+ "Amass": {
+  "id": 4665,
+  "ident": 4665,
+  "props": 0,
+  "tgg": "amass",
+  "types": 1024
+ },
+ "Ambassador": {
+  "id": 1029,
+  "ident": 1029,
+  "props": 0,
+  "tgg": "ambassador",
+  "types": 36
+ },
+ "Amphora": {
+  "id": 4393,
+  "ident": 4393,
+  "props": 128,
+  "tgg": "amphora",
+  "types": 130
+ },
+ "Amulet": {
+  "id": 2821,
+  "ident": 2821,
+  "props": 0,
+  "tgg": "amulet",
+  "types": 132
+ },
+ "Animal Fair": {
+  "id": 3869,
+  "ident": 3869,
+  "props": 0,
+  "tgg": "animal_fair",
+  "types": 4
+ },
+ "Annex": {
+  "id": 3102,
+  "ident": 3102,
+  "props": 0,
+  "tgg": "annex",
+  "types": 1024
+ },
+ "Anvil": {
+  "id": 1563,
+  "ident": 1563,
+  "props": 0,
+  "tgg": "anvil",
+  "types": 2
+ },
+ "Apothecary": {
+  "id": 1284,
+  "ident": 1284,
+  "props": 0,
+  "tgg": "apothecary",
+  "types": 4
+ },
+ "Apprentice": {
+  "id": 1291,
+  "ident": 1291,
+  "props": 0,
+  "tgg": "apprentice",
+  "types": 4
+ },
+ "Approaching Army": {
+  "id": 4634,
+  "ident": 4634,
+  "props": 2048,
+  "tgg": "approaching_army",
+  "types": 0
+ },
+ "Aqueduct": {
+  "id": 3122,
+  "ident": 3122,
+  "props": 0,
+  "tgg": "aqueduct",
+  "types": 536870912
+ },
+ "Archer": {
+  "id": 4128,
+  "ident": 4126,
+  "props": 65538,
+  "tgg": "archer",
+  "types": 36
+ },
+ "Architects' Guild": {
+  "id": 4151,
+  "ident": 4151,
+  "props": 64,
+  "tgg": "architects_guild",
+  "types": 0
+ },
+ "Archive": {
+  "id": 3093,
+  "ident": 3093,
+  "props": 0,
+  "tgg": "archive",
+  "types": 132
+ },
+ "Arena": {
+  "id": 3123,
+  "ident": 3123,
+  "props": 0,
+  "tgg": "arena",
+  "types": 536870912
+ },
+ "Aristocrat": {
+  "id": 4613,
+  "ident": 4613,
+  "props": 0,
+  "tgg": "aristocrat",
+  "types": 4
+ },
+ "Armory": {
+  "id": 2314,
+  "ident": 2314,
+  "props": 0,
+  "tgg": "armory",
+  "types": 4
+ },
+ "Artificer": {
+  "id": 2833,
+  "ident": 2833,
+  "props": 0,
+  "tgg": "artificer",
+  "types": 4
+ },
+ "Artisan": {
+  "id": 537,
+  "ident": 537,
+  "props": 0,
+  "tgg": "artisan",
+  "types": 4
+ },
+ "Artist": {
+  "id": 4620,
+  "ident": 4620,
+  "props": 0,
+  "tgg": "artist",
+  "types": 4
+ },
+ "Asceticism": {
+  "id": 4651,
+  "ident": 4651,
+  "props": 0,
+  "tgg": "asceticism",
+  "types": 1024
+ },
+ "Astrolabe": {
+  "id": 1050,
+  "ident": 1050,
+  "props": 0,
+  "tgg": "astrolabe",
+  "types": 130
+ },
+ "Augurs": {
+  "id": 4121,
+  "ident": 4121,
+  "props": 1,
+  "tgg": "augurs",
+  "types": 4
+ },
+ "Avanto": {
+  "id": 4870,
+  "ident": 4869,
+  "props": 65536,
+  "tgg": "avanto",
+  "types": 4
+ },
+ "Avoid": {
+  "id": 4409,
+  "ident": 4409,
+  "props": 0,
+  "tgg": "avoid",
+  "types": 1024
+ },
+ "Bad Omens": {
+  "id": 3390,
+  "ident": 3390,
+  "props": 0,
+  "tgg": "bad_omens",
+  "types": 33554432
+ },
+ "Bag of Gold": {
+  "id": 1806,
+  "ident": 1806,
+  "props": 0,
+  "tgg": "bag_of_gold",
+  "types": 2052
+ },
+ "Baker": {
+  "id": 2568,
+  "ident": 2568,
+  "props": 0,
+  "tgg": "baker",
+  "types": 4
+ },
+ "Ball": {
+  "id": 2858,
+  "ident": 2858,
+  "props": 0,
+  "tgg": "ball",
+  "types": 1024
+ },
+ "Band of Misfits": {
+  "id": 2324,
+  "ident": 2324,
+  "props": 16384,
+  "tgg": "band_of_misfits",
+  "types": 4
+ },
+ "Band of Nomads": {
+  "id": 4152,
+  "ident": 4152,
+  "props": 64,
+  "tgg": "band_of_nomads",
+  "types": 0
+ },
+ "Bandit": {
+  "id": 528,
+  "ident": 528,
+  "props": 0,
+  "tgg": "bandit",
+  "types": 36
+ },
+ "Bandit Camp": {
+  "id": 2325,
+  "ident": 2325,
+  "props": 0,
+  "tgg": "bandit_camp",
+  "types": 4
+ },
+ "Bandit Fort": {
+  "id": 3124,
+  "ident": 3124,
+  "props": 0,
+  "tgg": "bandit_fort",
+  "types": 536870912
+ },
+ "Banish": {
+  "id": 3879,
+  "ident": 3879,
+  "props": 0,
+  "tgg": "banish",
+  "types": 1024
+ },
+ "Bank": {
+  "id": 1558,
+  "ident": 1558,
+  "props": 0,
+  "tgg": "bank",
+  "types": 2
+ },
+ "Banquet": {
+  "id": 3107,
+  "ident": 3107,
+  "props": 0,
+  "tgg": "banquet",
+  "types": 1024
+ },
+ "Barbarian": {
+  "id": 4108,
+  "ident": 4108,
+  "props": 0,
+  "tgg": "barbarian",
+  "types": 36
+ },
+ "Bard": {
+  "id": 3340,
+  "ident": 3340,
+  "props": 0,
+  "tgg": "bard",
+  "types": 524292
+ },
+ "Bargain": {
+  "id": 3880,
+  "ident": 3880,
+  "props": 0,
+  "tgg": "bargain",
+  "types": 1024
+ },
+ "Barge": {
+  "id": 3855,
+  "ident": 3855,
+  "props": 0,
+  "tgg": "barge",
+  "types": 132
+ },
+ "Baron": {
+  "id": 776,
+  "ident": 776,
+  "props": 0,
+  "tgg": "baron",
+  "types": 4
+ },
+ "Barracks": {
+  "id": 3629,
+  "ident": 3629,
+  "props": 0,
+  "tgg": "barracks",
+  "types": 134217728
+ },
+ "Basilica": {
+  "id": 3125,
+  "ident": 3125,
+  "props": 0,
+  "tgg": "basilica",
+  "types": 536870912
+ },
+ "Bat": {
+  "id": 3370,
+  "ident": 3370,
+  "props": 65536,
+  "tgg": "bat",
+  "types": 262144
+ },
+ "Baths": {
+  "id": 3126,
+  "ident": 3126,
+  "props": 0,
+  "tgg": "baths",
+  "types": 536870912
+ },
+ "Battle Plan": {
+  "id": 4127,
+  "ident": 4126,
+  "props": 65538,
+  "tgg": "battle_plan",
+  "types": 4
+ },
+ "Battlefield": {
+  "id": 3127,
+  "ident": 3127,
+  "props": 0,
+  "tgg": "battlefield",
+  "types": 536870912
+ },
+ "Bauble": {
+  "id": 4096,
+  "ident": 4096,
+  "props": 0,
+  "tgg": "bauble",
+  "types": 2147483650
+ },
+ "Bazaar": {
+  "id": 1042,
+  "ident": 1042,
+  "props": 0,
+  "tgg": "bazaar",
+  "types": 4
+ },
+ "Beggar": {
+  "id": 2305,
+  "ident": 2305,
+  "props": 0,
+  "tgg": "beggar",
+  "types": 68
+ },
+ "Berserker": {
+  "id": 2078,
+  "ident": 2078,
+  "props": 0,
+  "tgg": "berserker",
+  "types": 36
+ },
+ "Biding Time": {
+  "id": 4635,
+  "ident": 4635,
+  "props": 2048,
+  "tgg": "biding_time",
+  "types": 0
+ },
+ "Bishop": {
+  "id": 1541,
+  "ident": 1541,
+  "props": 0,
+  "tgg": "bishop",
+  "types": 4
+ },
+ "Black Cat": {
+  "id": 3840,
+  "ident": 3840,
+  "props": 0,
+  "tgg": "black_cat",
+  "types": 100
+ },
+ "Black Market": {
+  "id": 4864,
+  "ident": 4864,
+  "props": 0,
+  "tgg": "black_market",
+  "types": 4
+ },
+ "Blacksmith": {
+  "id": 4143,
+  "ident": 4141,
+  "props": 65552,
+  "tgg": "blacksmith",
+  "types": 4
+ },
+ "Blessed Village": {
+  "id": 3341,
+  "ident": 3341,
+  "props": 0,
+  "tgg": "blessed_village",
+  "types": 524292
+ },
+ "Blockade": {
+  "id": 1054,
+  "ident": 1054,
+  "props": 0,
+  "tgg": "blockade",
+  "types": 164
+ },
+ "Bonfire": {
+  "id": 2852,
+  "ident": 2852,
+  "props": 0,
+  "tgg": "bonfire",
+  "types": 1024
+ },
+ "Border Guard": {
+  "artifacts": [
+   "Lantern",
+   "Horn"
+  ],
+  "id": 3584,
+  "ident": 3584,
+  "props": 0,
+  "tgg": "border_guard",
+  "types": 4
+ },
+ "Border Village": {
+  "id": 2072,
+  "ident": 2072,
+  "props": 0,
+  "tgg": "border_village",
+  "types": 4
+ },
+ "Borrow": {
+  "id": 2847,
+  "ident": 2847,
+  "props": 0,
+  "tgg": "borrow",
+  "types": 1024
+ },
+ "Bounty Hunter": {
+  "id": 3849,
+  "ident": 3849,
+  "props": 0,
+  "tgg": "bounty_hunter",
+  "types": 4
+ },
+ "Bridge": {
+  "id": 777,
+  "ident": 777,
+  "props": 0,
+  "tgg": "bridge",
+  "types": 4
+ },
+ "Bridge Troll": {
+  "id": 2834,
+  "ident": 2834,
+  "props": 0,
+  "tgg": "bridge_troll",
+  "types": 164
+ },
+ "Broker": {
+  "id": 4102,
+  "ident": 4102,
+  "props": 0,
+  "tgg": "broker",
+  "types": 2147483652
+ },
+ "Bureaucracy": {
+  "id": 4648,
+  "ident": 4648,
+  "props": 2048,
+  "tgg": "bureaucracy",
+  "types": 0
+ },
+ "Bureaucrat": {
+  "id": 520,
+  "ident": 520,
+  "props": 0,
+  "tgg": "bureaucrat",
+  "types": 36
+ },
+ "Buried Treasure": {
+  "id": 4355,
+  "ident": 4355,
+  "props": 0,
+  "tgg": "buried_treasure",
+  "types": 130
+ },
+ "Bury": {
+  "id": 4408,
+  "ident": 4408,
+  "props": 0,
+  "tgg": "bury",
+  "types": 1024
+ },
+ "Bustling Village": {
+  "id": 3081,
+  "ident": 3080,
+  "props": 65536,
+  "tgg": "bustling_village",
+  "types": 4
+ },
+ "Butcher": {
+  "id": 2569,
+  "ident": 2569,
+  "props": 0,
+  "tgg": "butcher",
+  "types": 4
+ },
+ "Cabin Boy": {
+  "id": 4362,
+  "ident": 4362,
+  "props": 0,
+  "tgg": "cabin_boy",
+  "types": 132
+ },
+ "Cache": {
+  "id": 2062,
+  "ident": 2062,
+  "props": 0,
+  "tgg": "cache",
+  "types": 2
+ },
+ "Cage": {
+  "id": 4352,
+  "ident": 4352,
+  "props": 0,
+  "tgg": "cage",
+  "types": 130
+ },
+ "Camel Train": {
+  "id": 3843,
+  "ident": 3843,
+  "props": 0,
+  "tgg": "camel_train",
+  "types": 4
+ },
+ "Canal": {
+  "id": 3632,
+  "ident": 3632,
+  "props": 0,
+  "tgg": "canal",
+  "types": 134217728
+ },
+ "Candlestick Maker": {
+  "id": 2560,
+  "ident": 2560,
+  "props": 0,
+  "tgg": "candlestick_maker",
+  "types": 4
+ },
+ "Capital": {
+  "id": 3094,
+  "ident": 3094,
+  "props": 0,
+  "tgg": "capital",
+  "types": 2
+ },
+ "Capital City": {
+  "id": 4109,
+  "ident": 4109,
+  "props": 0,
+  "tgg": "capital_city",
+  "types": 4
+ },
+ "Capitalism": {
+  "id": 3624,
+  "ident": 3624,
+  "props": 0,
+  "tgg": "capitalism",
+  "types": 134217728
+ },
+ "Captain": {
+  "id": 4874,
+  "ident": 4874,
+  "props": 16384,
+  "tgg": "captain",
+  "types": 132
+ },
+ "Caravan": {
+  "id": 1034,
+  "ident": 1034,
+  "props": 0,
+  "tgg": "caravan",
+  "types": 132
+ },
+ "Caravan Guard": {
+  "id": 2822,
+  "ident": 2822,
+  "props": 0,
+  "tgg": "caravan_guard",
+  "types": 196
+ },
+ "Cardinal": {
+  "id": 3850,
+  "ident": 3850,
+  "props": 0,
+  "tgg": "cardinal",
+  "types": 36
+ },
+ "Cargo Ship": {
+  "id": 3588,
+  "ident": 3588,
+  "props": 0,
+  "tgg": "cargo_ship",
+  "types": 132
+ },
+ "Carnival": {
+  "id": 1813,
+  "ident": 1813,
+  "props": 0,
+  "tgg": "carnival",
+  "types": 4
+ },
+ "Carpenter": {
+  "id": 4103,
+  "ident": 4103,
+  "props": 0,
+  "tgg": "carpenter",
+  "types": 4
+ },
+ "Cartographer": {
+  "id": 2063,
+  "ident": 2063,
+  "props": 0,
+  "tgg": "cartographer",
+  "types": 4
+ },
+ "Castles": {
+  "id": 3082,
+  "ident": 3082,
+  "props": 0,
+  "tgg": "castles",
+  "types": 65544
+ },
+ "Catacombs": {
+  "id": 2326,
+  "ident": 2326,
+  "props": 0,
+  "tgg": "catacombs",
+  "types": 4
+ },
+ "Catapult": {
+  "id": 3083,
+  "ident": 3083,
+  "props": 0,
+  "tgg": "catapult",
+  "types": 36
+ },
+ "Cathedral": {
+  "id": 3614,
+  "ident": 3614,
+  "props": 0,
+  "tgg": "cathedral",
+  "types": 134217728
+ },
+ "Cauldron": {
+  "id": 2079,
+  "ident": 2079,
+  "props": 0,
+  "tgg": "cauldron",
+  "types": 34
+ },
+ "Cavalry": {
+  "id": 3851,
+  "ident": 3851,
+  "props": 0,
+  "tgg": "cavalry",
+  "types": 4
+ },
+ "Cave Dwellers": {
+  "id": 4153,
+  "ident": 4153,
+  "props": 64,
+  "tgg": "cave_dwellers",
+  "types": 0
+ },
+ "Cellar": {
+  "id": 512,
+  "ident": 512,
+  "props": 0,
+  "tgg": "cellar",
+  "types": 4
+ },
+ "Cemetery": {
+  "id": 3342,
+  "ident": 3342,
+  "props": 0,
+  "tgg": "cemetery",
+  "types": 8,
+  "vp": 2
+ },
+ "Champion": {
+  "id": 2873,
+  "ident": 2873,
+  "props": 65536,
+  "tgg": "champion",
+  "types": 132
+ },
+ "Chancellor": {
+  "id": 538,
+  "ident": 538,
+  "props": 0,
+  "tgg": "chancellor",
+  "types": 4
+ },
+ "Change": {
+  "id": 4614,
+  "ident": 4614,
+  "props": 0,
+  "tgg": "change",
+  "types": 4
+ },
+ "Changeling": {
+  "id": 3334,
+  "ident": 3334,
+  "props": 0,
+  "tgg": "changeling",
+  "types": 262144
+ },
+ "Chapel": {
+  "id": 513,
+  "ident": 513,
+  "props": 0,
+  "tgg": "chapel",
+  "types": 4
+ },
+ "Chariot Race": {
+  "id": 3085,
+  "ident": 3085,
+  "props": 0,
+  "tgg": "chariot_race",
+  "types": 4
+ },
+ "Charlatan": {
+  "id": 1567,
+  "ident": 1567,
+  "props": 0,
+  "tgg": "charlatan",
+  "types": 36
+ },
+ "Charm": {
+  "id": 3095,
+  "ident": 3095,
+  "props": 0,
+  "tgg": "charm",
+  "types": 2
+ },
+ "Cheap": {
+  "id": 4423,
+  "ident": 4423,
+  "props": 256,
+  "tgg": "cheap",
+  "types": 0
+ },
+ "Church": {
+  "id": 4866,
+  "ident": 4866,
+  "props": 0,
+  "tgg": "church",
+  "types": 132
+ },
+ "Circle of Witches": {
+  "id": 4156,
+  "ident": 4156,
+  "props": 64,
+  "tgg": "circle_of_witches",
+  "types": 0
+ },
+ "Citadel": {
+  "id": 3633,
+  "ident": 3633,
+  "props": 0,
+  "tgg": "citadel",
+  "types": 134217728
+ },
+ "City": {
+  "id": 1546,
+  "ident": 1546,
+  "props": 0,
+  "tgg": "city",
+  "types": 4
+ },
+ "City Gate": {
+  "id": 3615,
+  "ident": 3615,
+  "props": 0,
+  "tgg": "city_gate",
+  "types": 134217728
+ },
+ "City Quarter": {
+  "id": 3073,
+  "ident": 3073,
+  "props": 0,
+  "tgg": "city_quarter",
+  "types": 4
+ },
+ "City-state": {
+  "id": 4154,
+  "ident": 4154,
+  "props": 64,
+  "tgg": "city_state",
+  "types": 0
+ },
+ "Clashes": {
+  "id": 4126,
+  "ident": 4126,
+  "props": 2,
+  "tgg": "clashes",
+  "types": 4
+ },
+ "Clerk": {
+  "id": 1564,
+  "ident": 1564,
+  "props": 0,
+  "tgg": "clerk",
+  "types": 100
+ },
+ "Coastal Haven": {
+  "id": 4155,
+  "ident": 4155,
+  "props": 64,
+  "tgg": "coastal_haven",
+  "types": 0
+ },
+ "Cobbler": {
+  "id": 3349,
+  "ident": 3349,
+  "props": 0,
+  "tgg": "cobbler",
+  "types": 262272
+ },
+ "Coin of the Realm": {
+  "id": 2816,
+  "ident": 2816,
+  "props": 0,
+  "tgg": "coin_of_the_realm",
+  "types": 514
+ },
+ "Collection": {
+  "id": 1568,
+  "ident": 1568,
+  "props": 0,
+  "tgg": "collection",
+  "types": 2
+ },
+ "Colonnade": {
+  "id": 3128,
+  "ident": 3128,
+  "props": 0,
+  "tgg": "colonnade",
+  "types": 536870912
+ },
+ "Colony": {
+  "id": 1537,
+  "ident": 1537,
+  "props": 131072,
+  "tgg": "colony",
+  "types": 8,
+  "vp": 10
+ },
+ "Commerce": {
+  "id": 3883,
+  "ident": 3883,
+  "props": 0,
+  "tgg": "commerce",
+  "types": 1024
+ },
+ "Conclave": {
+  "id": 3343,
+  "ident": 3343,
+  "props": 0,
+  "tgg": "conclave",
+  "types": 4
+ },
+ "Conjurer": {
+  "id": 4148,
+  "ident": 4146,
+  "props": 65568,
+  "tgg": "conjurer",
+  "types": 132
+ },
+ "Conquest": {
+  "id": 3112,
+  "ident": 3112,
+  "props": 0,
+  "tgg": "conquest",
+  "types": 1024
+ },
+ "Conspirator": {
+  "id": 778,
+  "ident": 778,
+  "props": 0,
+  "tgg": "conspirator",
+  "types": 4
+ },
+ "Continue": {
+  "id": 4660,
+  "ident": 4660,
+  "props": 0,
+  "tgg": "continue",
+  "types": 1024
+ },
+ "Contraband": {
+  "id": 1547,
+  "ident": 1547,
+  "props": 0,
+  "tgg": "contraband",
+  "types": 2
+ },
+ "Contract": {
+  "id": 4110,
+  "ident": 4110,
+  "props": 0,
+  "tgg": "contract",
+  "types": 2147483778
+ },
+ "Copper": {
+  "id": 260,
+  "ident": 260,
+  "props": 131072,
+  "tgg": "copper",
+  "types": 2
+ },
+ "Coppersmith": {
+  "id": 796,
+  "ident": 796,
+  "props": 0,
+  "tgg": "coppersmith",
+  "types": 4
+ },
+ "Coronet": {
+  "id": 1817,
+  "ident": 1817,
+  "props": 512,
+  "tgg": "coronet",
+  "types": 6
+ },
+ "Corsair": {
+  "id": 1056,
+  "ident": 1056,
+  "props": 0,
+  "tgg": "corsair",
+  "types": 164
+ },
+ "Council Room": {
+  "id": 529,
+  "ident": 529,
+  "props": 0,
+  "tgg": "council_room",
+  "types": 4
+ },
+ "Count": {
+  "id": 2327,
+  "ident": 2327,
+  "props": 0,
+  "tgg": "count",
+  "types": 4
+ },
+ "Counterfeit": {
+  "id": 2328,
+  "ident": 2328,
+  "props": 0,
+  "tgg": "counterfeit",
+  "types": 2
+ },
+ "Counting House": {
+  "id": 1548,
+  "ident": 1548,
+  "props": 0,
+  "tgg": "counting_house",
+  "types": 4
+ },
+ "Courier": {
+  "id": 4104,
+  "ident": 4104,
+  "props": 0,
+  "tgg": "courier",
+  "types": 4
+ },
+ "Courser": {
+  "id": 1821,
+  "ident": 1821,
+  "props": 512,
+  "tgg": "courser",
+  "types": 4
+ },
+ "Courtier": {
+  "id": 784,
+  "ident": 784,
+  "props": 0,
+  "tgg": "courtier",
+  "types": 4
+ },
+ "Courtyard": {
+  "id": 768,
+  "ident": 768,
+  "props": 0,
+  "tgg": "courtyard",
+  "types": 4
+ },
+ "Coven": {
+  "id": 3856,
+  "ident": 3856,
+  "props": 0,
+  "tgg": "coven",
+  "types": 36
+ },
+ "Crafters' Guild": {
+  "id": 4157,
+  "ident": 4157,
+  "props": 64,
+  "tgg": "crafters_guild",
+  "types": 0
+ },
+ "Craftsman": {
+  "id": 4615,
+  "ident": 4615,
+  "props": 0,
+  "tgg": "craftsman",
+  "types": 4
+ },
+ "Credit": {
+  "id": 4652,
+  "ident": 4652,
+  "props": 0,
+  "tgg": "credit",
+  "types": 1024
+ },
+ "Crew": {
+  "id": 4373,
+  "ident": 4373,
+  "props": 0,
+  "tgg": "crew",
+  "types": 132
+ },
+ "Crop Rotation": {
+  "id": 3630,
+  "ident": 3630,
+  "props": 0,
+  "tgg": "crop_rotation",
+  "types": 134217728
+ },
+ "Crossroads": {
+  "id": 2048,
+  "ident": 2048,
+  "props": 0,
+  "tgg": "crossroads",
+  "types": 4
+ },
+ "Crown": {
+  "id": 3096,
+  "ident": 3096,
+  "props": 0,
+  "tgg": "crown",
+  "types": 6
+ },
+ "Crucible": {
+  "id": 4363,
+  "ident": 4363,
+  "props": 0,
+  "tgg": "crucible",
+  "types": 2
+ },
+ "Crumbling Castle": {
+  "id": 3115,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "crumbling_castle",
+  "types": 65544,
+  "vp": 1
+ },
+ "Crypt": {
+  "id": 3350,
+  "ident": 3350,
+  "props": 0,
+  "tgg": "crypt",
+  "types": 262272
+ },
+ "Crystal Ball": {
+  "id": 1569,
+  "ident": 1569,
+  "props": 0,
+  "tgg": "crystal_ball",
+  "types": 2
+ },
+ "Cultist": {
+  "id": 2329,
+  "ident": 2329,
+  "props": 0,
+  "tgg": "cultist",
+  "types": 4132
+ },
+ "Curse": {
+  "id": 256,
+  "ident": 256,
+  "props": 131072,
+  "tgg": "curse",
+  "types": 16,
+  "vp": -1
+ },
+ "Cursed": {
+  "id": 4424,
+  "ident": 4424,
+  "props": 256,
+  "tgg": "cursed",
+  "types": 0
+ },
+ "Cursed Gold": {
+  "id": 3366,
+  "ident": 3366,
+  "props": 0,
+  "tgg": "cursed_gold",
+  "types": 2097154
+ },
+ "Cursed Village": {
+  "id": 3351,
+  "ident": 3351,
+  "props": 0,
+  "tgg": "cursed_village",
+  "types": 1048580
+ },
+ "Cutpurse": {
+  "id": 1035,
+  "ident": 1035,
+  "props": 0,
+  "tgg": "cutpurse",
+  "types": 36
+ },
+ "Cutthroat": {
+  "id": 4374,
+  "ident": 4374,
+  "props": 0,
+  "tgg": "cutthroat",
+  "types": 164
+ },
+ "Daimyo": {
+  "id": 4630,
+  "ident": 4630,
+  "props": 16384,
+  "tgg": "daimyo",
+  "types": 4
+ },
+ "Dame Anna": {
+  "id": 2351,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "dame_anna",
+  "types": 8228
+ },
+ "Dame Josephine": {
+  "id": 2352,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "dame_josephine",
+  "types": 8236,
+  "vp": 2
+ },
+ "Dame Molly": {
+  "id": 2353,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "dame_molly",
+  "types": 8228
+ },
+ "Dame Natalie": {
+  "id": 2354,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "dame_natalie",
+  "types": 8228
+ },
+ "Dame Sylvia": {
+  "id": 2355,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "dame_sylvia",
+  "types": 8228
+ },
+ "Death Cart": {
+  "id": 2315,
+  "ident": 2315,
+  "props": 0,
+  "tgg": "death_cart",
+  "types": 4100
+ },
+ "Defiled Shrine": {
+  "id": 3129,
+  "ident": 3129,
+  "props": 0,
+  "tgg": "defiled_shrine",
+  "types": 536870912
+ },
+ "Delay": {
+  "id": 3870,
+  "ident": 3870,
+  "props": 0,
+  "tgg": "delay",
+  "types": 1024
+ },
+ "Deliver": {
+  "id": 4410,
+  "ident": 4410,
+  "props": 0,
+  "tgg": "deliver",
+  "types": 1024
+ },
+ "Deluded": {
+  "id": 3403,
+  "ident": 3403,
+  "props": 0,
+  "tgg": "deluded",
+  "types": 1073741824
+ },
+ "Delusion": {
+  "id": 3391,
+  "ident": 3391,
+  "props": 0,
+  "tgg": "delusion",
+  "types": 33554432
+ },
+ "Delve": {
+  "id": 3105,
+  "ident": 3105,
+  "props": 0,
+  "tgg": "delve",
+  "types": 1024
+ },
+ "Demand": {
+  "id": 3884,
+  "ident": 3884,
+  "props": 0,
+  "tgg": "demand",
+  "types": 1024
+ },
+ "Demesne": {
+  "id": 1818,
+  "ident": 1818,
+  "props": 512,
+  "tgg": "demesne",
+  "types": 12
+ },
+ "Den of Sin": {
+  "id": 3352,
+  "ident": 3352,
+  "props": 0,
+  "tgg": "den_of_sin",
+  "types": 262272
+ },
+ "Desert Guides": {
+  "id": 4158,
+  "ident": 4158,
+  "props": 64,
+  "tgg": "desert_guides",
+  "types": 0
+ },
+ "Desperation": {
+  "id": 3871,
+  "ident": 3871,
+  "props": 0,
+  "tgg": "desperation",
+  "types": 1024
+ },
+ "Destrier": {
+  "id": 3867,
+  "ident": 3867,
+  "props": 0,
+  "tgg": "destrier",
+  "types": 4
+ },
+ "Develop": {
+  "id": 2051,
+  "ident": 2051,
+  "props": 0,
+  "tgg": "develop",
+  "types": 4
+ },
+ "Devil's Workshop": {
+  "id": 3344,
+  "ident": 3344,
+  "props": 0,
+  "tgg": "devils_workshop",
+  "types": 262144
+ },
+ "Diadem": {
+  "id": 1807,
+  "ident": 1807,
+  "props": 0,
+  "tgg": "diadem",
+  "types": 2050
+ },
+ "Diplomat": {
+  "id": 779,
+  "ident": 779,
+  "props": 0,
+  "tgg": "diplomat",
+  "types": 68
+ },
+ "Disciple": {
+  "id": 2870,
+  "ident": 2870,
+  "props": 65536,
+  "tgg": "disciple",
+  "types": 260
+ },
+ "Dismantle": {
+  "id": 4867,
+  "ident": 4867,
+  "props": 0,
+  "tgg": "dismantle",
+  "types": 4
+ },
+ "Displace": {
+  "id": 3857,
+  "ident": 3857,
+  "props": 0,
+  "tgg": "displace",
+  "types": 4
+ },
+ "Distant Lands": {
+  "id": 2835,
+  "ident": 2835,
+  "props": 0,
+  "tgg": "distant_lands",
+  "types": 524
+ },
+ "Distant Shore": {
+  "id": 4140,
+  "ident": 4136,
+  "props": 65544,
+  "tgg": "distant_shore",
+  "types": 12,
+  "vp": 2
+ },
+ "Divine Wind": {
+  "id": 4636,
+  "ident": 4636,
+  "props": 2048,
+  "tgg": "divine_wind",
+  "types": 0
+ },
+ "Doctor": {
+  "id": 2562,
+  "ident": 2562,
+  "props": 0,
+  "tgg": "doctor",
+  "types": 4
+ },
+ "Dominate": {
+  "id": 3113,
+  "ident": 3113,
+  "props": 0,
+  "tgg": "dominate",
+  "types": 1024
+ },
+ "Donate": {
+  "id": 3103,
+  "ident": 3103,
+  "props": 0,
+  "tgg": "donate",
+  "types": 1024
+ },
+ "Doubloons": {
+  "id": 4394,
+  "ident": 4394,
+  "props": 128,
+  "tgg": "doubloons",
+  "types": 2
+ },
+ "Druid": {
+  "id": 3328,
+  "ident": 3328,
+  "props": 0,
+  "tgg": "druid",
+  "types": 524292
+ },
+ "Ducat": {
+  "id": 3585,
+  "ident": 3585,
+  "props": 0,
+  "tgg": "ducat",
+  "types": 2
+ },
+ "Duchess": {
+  "id": 2049,
+  "ident": 2049,
+  "props": 0,
+  "tgg": "duchess",
+  "types": 4
+ },
+ "Duchy": {
+  "id": 258,
+  "ident": 258,
+  "props": 131072,
+  "tgg": "duchy",
+  "types": 8,
+  "vp": 3
+ },
+ "Duke": {
+  "id": 785,
+  "ident": 785,
+  "props": 0,
+  "tgg": "duke",
+  "types": 8
+ },
+ "Dungeon": {
+  "id": 2823,
+  "ident": 2823,
+  "props": 0,
+  "tgg": "dungeon",
+  "types": 132
+ },
+ "Duplicate": {
+  "id": 2826,
+  "ident": 2826,
+  "props": 0,
+  "tgg": "duplicate",
+  "types": 516
+ },
+ "Elder": {
+  "id": 4145,
+  "ident": 4141,
+  "props": 65552,
+  "tgg": "elder",
+  "types": 4
+ },
+ "Embargo": {
+  "id": 1024,
+  "ident": 1024,
+  "props": 0,
+  "tgg": "embargo",
+  "types": 4
+ },
+ "Embassy": {
+  "id": 2064,
+  "ident": 2064,
+  "props": 0,
+  "tgg": "embassy",
+  "types": 4
+ },
+ "Emissary": {
+  "id": 4111,
+  "ident": 4111,
+  "props": 0,
+  "tgg": "emissary",
+  "types": 2147483652
+ },
+ "Emporium": {
+  "id": 3079,
+  "ident": 3078,
+  "props": 65536,
+  "tgg": "emporium",
+  "types": 4
+ },
+ "Encampment": {
+  "id": 3076,
+  "ident": 3076,
+  "props": 0,
+  "tgg": "encampment",
+  "types": 4
+ },
+ "Enchantress": {
+  "id": 3086,
+  "ident": 3086,
+  "props": 0,
+  "tgg": "enchantress",
+  "types": 164
+ },
+ "Enclave": {
+  "id": 3887,
+  "ident": 3887,
+  "props": 0,
+  "tgg": "enclave",
+  "types": 1024
+ },
+ "Endless Chalice": {
+  "id": 4395,
+  "ident": 4395,
+  "props": 128,
+  "tgg": "endless_chalice",
+  "types": 130
+ },
+ "Engineer": {
+  "id": 3072,
+  "ident": 3072,
+  "props": 0,
+  "tgg": "engineer",
+  "types": 4
+ },
+ "Enhance": {
+  "id": 3876,
+  "ident": 3876,
+  "props": 0,
+  "tgg": "enhance",
+  "types": 1024
+ },
+ "Enlarge": {
+  "id": 4375,
+  "ident": 4375,
+  "props": 0,
+  "tgg": "enlarge",
+  "types": 132
+ },
+ "Enlightenment": {
+  "id": 4637,
+  "ident": 4637,
+  "props": 2048,
+  "tgg": "enlightenment",
+  "types": 0
+ },
+ "Envious": {
+  "id": 3404,
+  "ident": 3404,
+  "props": 0,
+  "tgg": "envious",
+  "types": 1073741824
+ },
+ "Envoy": {
+  "id": 4868,
+  "ident": 4868,
+  "props": 0,
+  "tgg": "envoy",
+  "types": 4
+ },
+ "Envy": {
+  "id": 3392,
+  "ident": 3392,
+  "props": 0,
+  "tgg": "envy",
+  "types": 33554432
+ },
+ "Estate": {
+  "id": 257,
+  "ident": 257,
+  "props": 131072,
+  "tgg": "estate",
+  "types": 8,
+  "vp": 1
+ },
+ "Exorcist": {
+  "id": 3345,
+  "ident": 3345,
+  "props": 0,
+  "tgg": "exorcist",
+  "types": 262144
+ },
+ "Expand": {
+  "id": 1559,
+  "ident": 1559,
+  "props": 0,
+  "tgg": "expand",
+  "types": 4
+ },
+ "Expedition": {
+  "id": 2853,
+  "ident": 2853,
+  "props": 0,
+  "tgg": "expedition",
+  "types": 1024
+ },
+ "Experiment": {
+  "id": 3589,
+  "ident": 3589,
+  "props": 0,
+  "tgg": "experiment",
+  "types": 4
+ },
+ "Exploration": {
+  "id": 3619,
+  "ident": 3619,
+  "props": 0,
+  "tgg": "exploration",
+  "types": 134217728
+ },
+ "Explorer": {
+  "id": 1043,
+  "ident": 1043,
+  "props": 0,
+  "tgg": "explorer",
+  "types": 4
+ },
+ "Fair": {
+  "id": 3620,
+  "ident": 3620,
+  "props": 0,
+  "tgg": "fair",
+  "types": 134217728
+ },
+ "Fairgrounds": {
+  "id": 1804,
+  "ident": 1804,
+  "props": 0,
+  "tgg": "fairgrounds",
+  "types": 8
+ },
+ "Faithful Hound": {
+  "id": 3329,
+  "ident": 3329,
+  "props": 0,
+  "tgg": "faithful_hound",
+  "types": 68
+ },
+ "Falconer": {
+  "id": 3858,
+  "ident": 3858,
+  "props": 0,
+  "tgg": "falconer",
+  "types": 68
+ },
+ "Familiar": {
+  "id": 1288,
+  "ident": 1288,
+  "props": 0,
+  "tgg": "familiar",
+  "types": 36
+ },
+ "Family of Inventors": {
+  "id": 4159,
+  "ident": 4159,
+  "props": 64,
+  "tgg": "family_of_inventors",
+  "types": 0
+ },
+ "Famine": {
+  "id": 3393,
+  "ident": 3393,
+  "props": 0,
+  "tgg": "famine",
+  "types": 33554432
+ },
+ "Farm": {
+  "id": 792,
+  "ident": 792,
+  "props": 0,
+  "tgg": "farm",
+  "types": 10,
+  "vp": 2
+ },
+ "Farmers' Market": {
+  "id": 3087,
+  "ident": 3087,
+  "props": 0,
+  "tgg": "farmers_market",
+  "types": 131076
+ },
+ "Farmhands": {
+  "id": 1823,
+  "ident": 1823,
+  "props": 0,
+  "tgg": "farmhands",
+  "types": 4
+ },
+ "Farming Village": {
+  "id": 1795,
+  "ident": 1795,
+  "props": 0,
+  "tgg": "farming_village",
+  "types": 4
+ },
+ "Farmland": {
+  "id": 2073,
+  "ident": 2073,
+  "props": 0,
+  "tgg": "farmland",
+  "types": 8,
+  "vp": 2
+ },
+ "Farrier": {
+  "id": 2578,
+  "ident": 2578,
+  "props": 0,
+  "tgg": "farrier",
+  "types": 4
+ },
+ "Fated": {
+  "id": 4426,
+  "ident": 4426,
+  "props": 256,
+  "tgg": "fated",
+  "types": 0
+ },
+ "Fawning": {
+  "id": 4427,
+  "ident": 4427,
+  "props": 256,
+  "tgg": "fawning",
+  "types": 0
+ },
+ "Fear": {
+  "id": 3394,
+  "ident": 3394,
+  "props": 0,
+  "tgg": "fear",
+  "types": 33554432
+ },
+ "Feast": {
+  "id": 540,
+  "ident": 540,
+  "props": 0,
+  "tgg": "feast",
+  "types": 4
+ },
+ "Fellowship of Scribes": {
+  "id": 4160,
+  "ident": 4160,
+  "props": 64,
+  "tgg": "fellowship_of_scribes",
+  "types": 0
+ },
+ "Feodum": {
+  "id": 2316,
+  "ident": 2316,
+  "props": 0,
+  "tgg": "feodum",
+  "types": 8
+ },
+ "Ferry": {
+  "id": 2854,
+  "ident": 2854,
+  "props": 0,
+  "tgg": "ferry",
+  "types": 1024
+ },
+ "Ferryman": {
+  "id": 1814,
+  "ident": 1814,
+  "props": 0,
+  "tgg": "ferryman",
+  "types": 4
+ },
+ "Festival": {
+  "id": 530,
+  "ident": 530,
+  "props": 0,
+  "tgg": "festival",
+  "types": 4
+ },
+ "Figurehead": {
+  "id": 4396,
+  "ident": 4396,
+  "props": 128,
+  "tgg": "figurehead",
+  "types": 130
+ },
+ "Figurine": {
+  "id": 4376,
+  "ident": 4376,
+  "props": 0,
+  "tgg": "figurine",
+  "types": 2
+ },
+ "First Mate": {
+  "id": 4377,
+  "ident": 4377,
+  "props": 0,
+  "tgg": "first_mate",
+  "types": 4
+ },
+ "Fisherman": {
+  "id": 3866,
+  "ident": 3866,
+  "props": 0,
+  "tgg": "fisherman",
+  "types": 4
+ },
+ "Fishing Village": {
+  "id": 1030,
+  "ident": 1030,
+  "props": 0,
+  "tgg": "fishing_village",
+  "types": 132
+ },
+ "Fishmonger": {
+  "id": 4669,
+  "ident": 4669,
+  "props": 4096,
+  "tgg": "fishmonger",
+  "types": 4
+ },
+ "Flag": {
+  "id": 3609,
+  "ident": 3609,
+  "props": 0,
+  "tgg": "flag",
+  "types": 67108864
+ },
+ "Flag Bearer": {
+  "artifacts": [
+   "Flag"
+  ],
+  "id": 3591,
+  "ident": 3591,
+  "props": 0,
+  "tgg": "flag_bearer",
+  "types": 4
+ },
+ "Flagship": {
+  "id": 4378,
+  "ident": 4378,
+  "props": 16384,
+  "tgg": "flagship",
+  "types": 132
+ },
+ "Fleet": {
+  "id": 3625,
+  "ident": 3625,
+  "props": 0,
+  "tgg": "fleet",
+  "types": 134217728
+ },
+ "Flourishing Trade": {
+  "id": 4638,
+  "ident": 4638,
+  "props": 2048,
+  "tgg": "flourishing_trade",
+  "types": 0
+ },
+ "Followers": {
+  "id": 1808,
+  "ident": 1808,
+  "props": 0,
+  "tgg": "followers",
+  "types": 2084
+ },
+ "Fool": {
+  "id": 3335,
+  "ident": 3335,
+  "props": 0,
+  "tgg": "fool",
+  "types": 524292
+ },
+ "Fool's Gold": {
+  "id": 2050,
+  "ident": 2050,
+  "props": 0,
+  "tgg": "fools_gold",
+  "types": 66
+ },
+ "Footpad": {
+  "id": 2579,
+  "ident": 2579,
+  "props": 0,
+  "tgg": "footpad",
+  "types": 36
+ },
+ "Forager": {
+  "id": 2308,
+  "ident": 2308,
+  "props": 0,
+  "tgg": "forager",
+  "types": 4
+ },
+ "Foray": {
+  "id": 4412,
+  "ident": 4412,
+  "props": 0,
+  "tgg": "foray",
+  "types": 1024
+ },
+ "Foresight": {
+  "id": 4662,
+  "ident": 4662,
+  "props": 0,
+  "tgg": "foresight",
+  "types": 1024
+ },
+ "Forest Dwellers": {
+  "id": 4161,
+  "ident": 4161,
+  "props": 64,
+  "tgg": "forest_dwellers",
+  "types": 0
+ },
+ "Forge": {
+  "id": 1560,
+  "ident": 1560,
+  "props": 0,
+  "tgg": "forge",
+  "types": 4
+ },
+ "Fortress": {
+  "id": 2317,
+  "ident": 2317,
+  "props": 0,
+  "tgg": "fortress",
+  "types": 4
+ },
+ "Forts": {
+  "id": 4131,
+  "ident": 4131,
+  "props": 4,
+  "tgg": "forts",
+  "types": 4
+ },
+ "Fortune": {
+  "id": 3089,
+  "ident": 3088,
+  "props": 65536,
+  "tgg": "fortune",
+  "types": 2
+ },
+ "Fortune Hunter": {
+  "id": 4364,
+  "ident": 4364,
+  "props": 0,
+  "tgg": "fortune_hunter",
+  "types": 4
+ },
+ "Fortune Teller": {
+  "id": 1793,
+  "ident": 1793,
+  "props": 0,
+  "tgg": "fortune_teller",
+  "types": 36
+ },
+ "Forum": {
+  "id": 3097,
+  "ident": 3097,
+  "props": 0,
+  "tgg": "forum",
+  "types": 4
+ },
+ "Fountain": {
+  "id": 3130,
+  "ident": 3130,
+  "props": 0,
+  "tgg": "fountain",
+  "types": 536870912
+ },
+ "Friendly": {
+  "id": 4428,
+  "ident": 4428,
+  "props": 256,
+  "tgg": "friendly",
+  "types": 0
+ },
+ "Frigate": {
+  "id": 4379,
+  "ident": 4379,
+  "props": 0,
+  "tgg": "frigate",
+  "types": 164
+ },
+ "Fugitive": {
+  "id": 2868,
+  "ident": 2868,
+  "props": 65536,
+  "tgg": "fugitive",
+  "types": 260
+ },
+ "Galleria": {
+  "id": 4112,
+  "ident": 4112,
+  "props": 0,
+  "tgg": "galleria",
+  "types": 4
+ },
+ "Gamble": {
+  "id": 3872,
+  "ident": 3872,
+  "props": 0,
+  "tgg": "gamble",
+  "types": 1024
+ },
+ "Gang of Pickpockets": {
+  "id": 4162,
+  "ident": 4162,
+  "props": 64,
+  "tgg": "gang_of_pickpockets",
+  "types": 0
+ },
+ "Gardens": {
+  "id": 521,
+  "ident": 521,
+  "props": 0,
+  "tgg": "gardens",
+  "types": 8
+ },
+ "Garrison": {
+  "id": 4133,
+  "ident": 4131,
+  "props": 65540,
+  "tgg": "garrison",
+  "types": 132
+ },
+ "Gatekeeper": {
+  "id": 3859,
+  "ident": 3859,
+  "props": 0,
+  "tgg": "gatekeeper",
+  "types": 164
+ },
+ "Gather": {
+  "id": 4658,
+  "ident": 4658,
+  "props": 0,
+  "tgg": "gather",
+  "types": 1024
+ },
+ "Gear": {
+  "id": 2824,
+  "ident": 2824,
+  "props": 0,
+  "tgg": "gear",
+  "types": 132
+ },
+ "Ghost": {
+  "id": 3375,
+  "ident": 3375,
+  "props": 65536,
+  "tgg": "ghost",
+  "types": 4456576
+ },
+ "Ghost Ship": {
+  "id": 1044,
+  "ident": 1044,
+  "props": 0,
+  "tgg": "ghost_ship",
+  "types": 36
+ },
+ "Ghost Town": {
+  "id": 3336,
+  "ident": 3336,
+  "props": 0,
+  "tgg": "ghost_town",
+  "types": 262272
+ },
+ "Giant": {
+  "id": 2836,
+  "ident": 2836,
+  "props": 0,
+  "tgg": "giant",
+  "types": 36
+ },
+ "Gladiator": {
+  "id": 3088,
+  "ident": 3088,
+  "props": 0,
+  "tgg": "gladiator",
+  "types": 4
+ },
+ "Goat": {
+  "id": 3363,
+  "ident": 3363,
+  "props": 0,
+  "tgg": "goat",
+  "types": 2097154
+ },
+ "Goatherd": {
+  "id": 3844,
+  "ident": 3844,
+  "props": 0,
+  "tgg": "goatherd",
+  "types": 4
+ },
+ "Gold": {
+  "id": 262,
+  "ident": 262,
+  "props": 131072,
+  "tgg": "gold",
+  "types": 2
+ },
+ "Gold Mine": {
+  "id": 4622,
+  "ident": 4622,
+  "props": 0,
+  "tgg": "gold_mine",
+  "types": 4
+ },
+ "Golem": {
+  "id": 1290,
+  "ident": 1290,
+  "props": 0,
+  "tgg": "golem",
+  "types": 4
+ },
+ "Gondola": {
+  "id": 4365,
+  "ident": 4365,
+  "props": 0,
+  "tgg": "gondola",
+  "types": 130
+ },
+ "Good Harvest": {
+  "id": 4639,
+  "ident": 4639,
+  "props": 2048,
+  "tgg": "good_harvest",
+  "types": 0
+ },
+ "Goons": {
+  "id": 1555,
+  "ident": 1555,
+  "props": 0,
+  "tgg": "goons",
+  "types": 36
+ },
+ "Governor": {
+  "id": 4872,
+  "ident": 4872,
+  "props": 0,
+  "tgg": "governor",
+  "types": 4
+ },
+ "Grand Castle": {
+  "id": 3120,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "grand_castle",
+  "types": 65544,
+  "vp": 5
+ },
+ "Grand Market": {
+  "id": 1556,
+  "ident": 1556,
+  "props": 0,
+  "tgg": "grand_market",
+  "types": 4
+ },
+ "Graverobber": {
+  "id": 2330,
+  "ident": 2330,
+  "props": 0,
+  "tgg": "graverobber",
+  "types": 4
+ },
+ "Great Hall": {
+  "id": 795,
+  "ident": 795,
+  "props": 0,
+  "tgg": "great_hall",
+  "types": 12,
+  "vp": 1
+ },
+ "Great Leader": {
+  "id": 4640,
+  "ident": 4640,
+  "props": 2048,
+  "tgg": "great_leader",
+  "types": 0
+ },
+ "Greed": {
+  "id": 3395,
+  "ident": 3395,
+  "props": 0,
+  "tgg": "greed",
+  "types": 33554432
+ },
+ "Groom": {
+  "id": 3852,
+  "ident": 3852,
+  "props": 0,
+  "tgg": "groom",
+  "types": 4
+ },
+ "Grotto": {
+  "id": 4353,
+  "ident": 4353,
+  "props": 0,
+  "tgg": "grotto",
+  "types": 132
+ },
+ "Groundskeeper": {
+  "id": 3098,
+  "ident": 3098,
+  "props": 0,
+  "tgg": "groundskeeper",
+  "types": 4
+ },
+ "Growth": {
+  "id": 4641,
+  "ident": 4641,
+  "props": 2048,
+  "tgg": "growth",
+  "types": 0
+ },
+ "Guard Dog": {
+  "id": 2074,
+  "ident": 2074,
+  "props": 0,
+  "tgg": "guard_dog",
+  "types": 68
+ },
+ "Guardian": {
+  "id": 3330,
+  "ident": 3330,
+  "props": 0,
+  "tgg": "guardian",
+  "types": 262272
+ },
+ "Guide": {
+  "id": 2825,
+  "ident": 2825,
+  "props": 0,
+  "tgg": "guide",
+  "types": 516
+ },
+ "Guildhall": {
+  "id": 3626,
+  "ident": 3626,
+  "props": 0,
+  "tgg": "guildhall",
+  "types": 134217728
+ },
+ "Guildmaster": {
+  "id": 4113,
+  "ident": 4113,
+  "props": 0,
+  "tgg": "guildmaster",
+  "types": 2147483652
+ },
+ "Haggler": {
+  "id": 2065,
+  "ident": 2065,
+  "props": 0,
+  "tgg": "haggler",
+  "types": 4
+ },
+ "Hamlet": {
+  "id": 1792,
+  "ident": 1792,
+  "props": 0,
+  "tgg": "hamlet",
+  "types": 4
+ },
+ "Hammer": {
+  "id": 4397,
+  "ident": 4397,
+  "props": 128,
+  "tgg": "hammer",
+  "types": 2
+ },
+ "Harbinger": {
+  "id": 515,
+  "ident": 515,
+  "props": 0,
+  "tgg": "harbinger",
+  "types": 4
+ },
+ "Harbor Village": {
+  "id": 4366,
+  "ident": 4366,
+  "props": 0,
+  "tgg": "harbor_village",
+  "types": 4
+ },
+ "Harsh Winter": {
+  "id": 4642,
+  "ident": 4642,
+  "props": 2048,
+  "tgg": "harsh_winter",
+  "types": 0
+ },
+ "Harvest": {
+  "id": 1800,
+  "ident": 1800,
+  "props": 0,
+  "tgg": "harvest",
+  "types": 4
+ },
+ "Hasty": {
+  "id": 4429,
+  "ident": 4429,
+  "props": 256,
+  "tgg": "hasty",
+  "types": 0
+ },
+ "Haunted Castle": {
+  "id": 3117,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "haunted_castle",
+  "types": 65544,
+  "vp": 2
+ },
+ "Haunted Mirror": {
+  "id": 3361,
+  "ident": 3361,
+  "props": 0,
+  "tgg": "haunted_mirror",
+  "types": 2097154
+ },
+ "Haunted Woods": {
+  "id": 2837,
+  "ident": 2837,
+  "props": 0,
+  "tgg": "haunted_woods",
+  "types": 164
+ },
+ "Haunting": {
+  "id": 3396,
+  "ident": 3396,
+  "props": 0,
+  "tgg": "haunting",
+  "types": 33554432
+ },
+ "Haven": {
+  "id": 1025,
+  "ident": 1025,
+  "props": 0,
+  "tgg": "haven",
+  "types": 132
+ },
+ "Herald": {
+  "id": 2567,
+  "ident": 2567,
+  "props": 0,
+  "tgg": "herald",
+  "types": 4
+ },
+ "Herb Gatherer": {
+  "id": 4122,
+  "ident": 4121,
+  "props": 65537,
+  "tgg": "herb_gatherer",
+  "types": 4
+ },
+ "Herbalist": {
+  "id": 1283,
+  "ident": 1283,
+  "props": 0,
+  "tgg": "herbalist",
+  "types": 4
+ },
+ "Hermit": {
+  "id": 2309,
+  "ident": 2309,
+  "props": 0,
+  "tgg": "hermit",
+  "types": 4
+ },
+ "Hero": {
+  "id": 2871,
+  "ident": 2871,
+  "props": 65536,
+  "tgg": "hero",
+  "types": 260
+ },
+ "Hideout": {
+  "id": 3592,
+  "ident": 3592,
+  "props": 0,
+  "tgg": "hideout",
+  "types": 4
+ },
+ "Highway": {
+  "id": 2066,
+  "ident": 2066,
+  "props": 0,
+  "tgg": "highway",
+  "types": 4
+ },
+ "Highwayman": {
+  "id": 4114,
+  "ident": 4114,
+  "props": 0,
+  "tgg": "highwayman",
+  "types": 164
+ },
+ "Hill Fort": {
+  "id": 4134,
+  "ident": 4131,
+  "props": 65540,
+  "tgg": "hill_fort",
+  "types": 4
+ },
+ "Hireling": {
+  "id": 2845,
+  "ident": 2845,
+  "props": 0,
+  "tgg": "hireling",
+  "types": 132
+ },
+ "Hoard": {
+  "id": 1557,
+  "ident": 1557,
+  "props": 0,
+  "tgg": "hoard",
+  "types": 2
+ },
+ "Horn": {
+  "id": 3610,
+  "ident": 3610,
+  "props": 0,
+  "tgg": "horn",
+  "types": 67108864
+ },
+ "Horn of Plenty": {
+  "id": 1801,
+  "ident": 1801,
+  "props": 0,
+  "tgg": "horn_of_plenty",
+  "types": 2
+ },
+ "Horse": {
+  "id": 3910,
+  "ident": 3910,
+  "props": 65536,
+  "tgg": "horse",
+  "types": 4
+ },
+ "Horse Traders": {
+  "id": 1796,
+  "ident": 1796,
+  "props": 0,
+  "tgg": "horse_traders",
+  "types": 68
+ },
+ "Hostelry": {
+  "id": 3853,
+  "ident": 3853,
+  "props": 0,
+  "tgg": "hostelry",
+  "types": 4
+ },
+ "Housecarl": {
+  "id": 1819,
+  "ident": 1819,
+  "props": 512,
+  "tgg": "housecarl",
+  "types": 4
+ },
+ "Hovel": {
+  "id": 2345,
+  "ident": 2345,
+  "props": 65536,
+  "tgg": "hovel",
+  "types": 16448
+ },
+ "Huge Turnip": {
+  "id": 1820,
+  "ident": 1820,
+  "props": 512,
+  "tgg": "huge_turnip",
+  "types": 2
+ },
+ "Humble Castle": {
+  "id": 3114,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "humble_castle",
+  "types": 65546
+ },
+ "Hunter": {
+  "id": 4115,
+  "ident": 4115,
+  "props": 0,
+  "tgg": "hunter",
+  "types": 4
+ },
+ "Hunting Grounds": {
+  "id": 2338,
+  "ident": 2338,
+  "props": 0,
+  "tgg": "hunting_grounds",
+  "types": 4
+ },
+ "Hunting Lodge": {
+  "id": 3860,
+  "ident": 3860,
+  "props": 0,
+  "tgg": "hunting_lodge",
+  "types": 4
+ },
+ "Hunting Party": {
+  "id": 1802,
+  "ident": 1802,
+  "props": 0,
+  "tgg": "hunting_party",
+  "types": 4
+ },
+ "Idol": {
+  "id": 3353,
+  "ident": 3353,
+  "props": 0,
+  "tgg": "idol",
+  "types": 524322
+ },
+ "Ill-Gotten Gains": {
+  "id": 2067,
+  "ident": 2067,
+  "props": 0,
+  "tgg": "ill_gotten_gains",
+  "types": 2
+ },
+ "Imp": {
+  "id": 3371,
+  "ident": 3371,
+  "props": 65536,
+  "tgg": "imp",
+  "types": 4194308
+ },
+ "Imperial Envoy": {
+  "id": 4621,
+  "ident": 4621,
+  "props": 0,
+  "tgg": "imperial_envoy",
+  "types": 4
+ },
+ "Importer": {
+  "id": 4098,
+  "ident": 4098,
+  "props": 0,
+  "tgg": "importer",
+  "types": 2147483780
+ },
+ "Improve": {
+  "id": 3590,
+  "ident": 3590,
+  "props": 0,
+  "tgg": "improve",
+  "types": 4
+ },
+ "Infirmary": {
+  "id": 2577,
+  "ident": 2577,
+  "props": 0,
+  "tgg": "infirmary",
+  "types": 4
+ },
+ "Inheritance": {
+  "id": 2864,
+  "ident": 2864,
+  "props": 0,
+  "tgg": "inheritance",
+  "types": 1024
+ },
+ "Inherited": {
+  "id": 4430,
+  "ident": 4430,
+  "props": 256,
+  "tgg": "inherited",
+  "types": 0
+ },
+ "Inn": {
+  "id": 2068,
+  "ident": 2068,
+  "props": 0,
+  "tgg": "inn",
+  "types": 4
+ },
+ "Innkeeper": {
+  "id": 4105,
+  "ident": 4105,
+  "props": 0,
+  "tgg": "innkeeper",
+  "types": 4
+ },
+ "Innovation": {
+  "id": 3631,
+  "ident": 3631,
+  "props": 0,
+  "tgg": "innovation",
+  "types": 134217728
+ },
+ "Insignia": {
+  "id": 4398,
+  "ident": 4398,
+  "props": 128,
+  "tgg": "insignia",
+  "types": 2
+ },
+ "Inspiring": {
+  "id": 4431,
+  "ident": 4431,
+  "props": 256,
+  "tgg": "inspiring",
+  "types": 0
+ },
+ "Invasion": {
+  "id": 4421,
+  "ident": 4421,
+  "props": 0,
+  "tgg": "invasion",
+  "types": 1024
+ },
+ "Inventor": {
+  "id": 3593,
+  "ident": 3593,
+  "props": 0,
+  "tgg": "inventor",
+  "types": 4
+ },
+ "Invest": {
+  "id": 3881,
+  "ident": 3881,
+  "props": 0,
+  "tgg": "invest",
+  "types": 1024
+ },
+ "Investment": {
+  "id": 1565,
+  "ident": 1565,
+  "props": 0,
+  "tgg": "investment",
+  "types": 2
+ },
+ "Ironmonger": {
+  "id": 2318,
+  "ident": 2318,
+  "props": 0,
+  "tgg": "ironmonger",
+  "types": 4
+ },
+ "Ironworks": {
+  "id": 780,
+  "ident": 780,
+  "props": 0,
+  "tgg": "ironworks",
+  "types": 4
+ },
+ "Island": {
+  "id": 1036,
+  "ident": 1036,
+  "props": 0,
+  "tgg": "island",
+  "types": 12,
+  "vp": 2
+ },
+ "Island Folk": {
+  "id": 4163,
+  "ident": 4163,
+  "props": 64,
+  "tgg": "island_folk",
+  "types": 0
+ },
+ "Jack of All Trades": {
+  "id": 2056,
+  "ident": 2056,
+  "props": 0,
+  "tgg": "jack_of_all_trades",
+  "types": 4
+ },
+ "Jester": {
+  "id": 1803,
+  "ident": 1803,
+  "props": 0,
+  "tgg": "jester",
+  "types": 36
+ },
+ "Jewelled Egg": {
+  "id": 4354,
+  "ident": 4354,
+  "props": 0,
+  "tgg": "jewelled_egg",
+  "types": 2
+ },
+ "Jewels": {
+  "id": 4399,
+  "ident": 4399,
+  "props": 128,
+  "tgg": "jewels",
+  "types": 130
+ },
+ "Journey": {
+  "id": 4418,
+  "ident": 4418,
+  "props": 0,
+  "tgg": "journey",
+  "types": 1024
+ },
+ "Journeyman": {
+  "id": 2570,
+  "ident": 2570,
+  "props": 0,
+  "tgg": "journeyman",
+  "types": 4
+ },
+ "Joust": {
+  "id": 1815,
+  "ident": 1815,
+  "props": 0,
+  "tgg": "joust",
+  "types": 4
+ },
+ "Junk Dealer": {
+  "id": 2331,
+  "ident": 2331,
+  "props": 0,
+  "tgg": "junk_dealer",
+  "types": 4
+ },
+ "Keep": {
+  "id": 3131,
+  "ident": 3131,
+  "props": 0,
+  "tgg": "keep",
+  "types": 536870912
+ },
+ "Key": {
+  "id": 3611,
+  "ident": 3611,
+  "props": 0,
+  "tgg": "key",
+  "types": 67108864
+ },
+ "Kiln": {
+  "id": 3861,
+  "ident": 3861,
+  "props": 0,
+  "tgg": "kiln",
+  "types": 4
+ },
+ "Kind Emperor": {
+  "id": 4643,
+  "ident": 4643,
+  "props": 2048,
+  "tgg": "kind_emperor",
+  "types": 0
+ },
+ "King's Cache": {
+  "id": 4391,
+  "ident": 4391,
+  "props": 0,
+  "tgg": "kings_cache",
+  "types": 2
+ },
+ "King's Castle": {
+  "id": 3121,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "kings_castle",
+  "types": 65544
+ },
+ "King's Court": {
+  "id": 1561,
+  "ident": 1561,
+  "props": 0,
+  "tgg": "kings_court",
+  "types": 4
+ },
+ "Kintsugi": {
+  "id": 4663,
+  "ident": 4663,
+  "props": 0,
+  "tgg": "kintsugi",
+  "types": 1024
+ },
+ "Kitsune": {
+  "id": 4623,
+  "ident": 4623,
+  "props": 1024,
+  "tgg": "kitsune",
+  "types": 36
+ },
+ "Knights": {
+  "id": 2332,
+  "ident": 2332,
+  "props": 0,
+  "tgg": "knights",
+  "types": 8228
+ },
+ "Laboratory": {
+  "id": 531,
+  "ident": 531,
+  "props": 0,
+  "tgg": "laboratory",
+  "types": 4
+ },
+ "Labyrinth": {
+  "id": 3132,
+  "ident": 3132,
+  "props": 0,
+  "tgg": "labyrinth",
+  "types": 536870912
+ },
+ "Lackeys": {
+  "id": 3586,
+  "ident": 3586,
+  "props": 0,
+  "tgg": "lackeys",
+  "types": 4
+ },
+ "Landing Party": {
+  "id": 4367,
+  "ident": 4367,
+  "props": 0,
+  "tgg": "landing_party",
+  "types": 132
+ },
+ "Lantern": {
+  "id": 3612,
+  "ident": 3612,
+  "props": 0,
+  "tgg": "lantern",
+  "types": 67108864
+ },
+ "Launch": {
+  "id": 4413,
+  "ident": 4413,
+  "props": 0,
+  "tgg": "launch",
+  "types": 1024
+ },
+ "League of Bankers": {
+  "id": 4164,
+  "ident": 4164,
+  "props": 64,
+  "tgg": "league_of_bankers",
+  "types": 0
+ },
+ "League of Shopkeepers": {
+  "id": 4165,
+  "ident": 4165,
+  "props": 64,
+  "tgg": "league_of_shopkeepers",
+  "types": 0
+ },
+ "Legionary": {
+  "id": 3099,
+  "ident": 3099,
+  "props": 0,
+  "tgg": "legionary",
+  "types": 36
+ },
+ "Leprechaun": {
+  "id": 3337,
+  "ident": 3337,
+  "props": 0,
+  "tgg": "leprechaun",
+  "types": 1048580
+ },
+ "Library": {
+  "id": 532,
+  "ident": 532,
+  "props": 0,
+  "tgg": "library",
+  "types": 4
+ },
+ "Lich": {
+  "id": 4150,
+  "ident": 4146,
+  "props": 65568,
+  "tgg": "lich",
+  "types": 4
+ },
+ "Lighthouse": {
+  "id": 1026,
+  "ident": 1026,
+  "props": 0,
+  "tgg": "lighthouse",
+  "types": 132
+ },
+ "Litter": {
+  "id": 4624,
+  "ident": 4624,
+  "props": 0,
+  "tgg": "litter",
+  "types": 4
+ },
+ "Livery": {
+  "id": 3862,
+  "ident": 3862,
+  "props": 0,
+  "tgg": "livery",
+  "types": 4
+ },
+ "Loan": {
+  "id": 1538,
+  "ident": 1538,
+  "props": 0,
+  "tgg": "loan",
+  "types": 2
+ },
+ "Locusts": {
+  "id": 3397,
+  "ident": 3397,
+  "props": 0,
+  "tgg": "locusts",
+  "types": 33554432
+ },
+ "Longship": {
+  "id": 4380,
+  "ident": 4380,
+  "props": 0,
+  "tgg": "longship",
+  "types": 132
+ },
+ "Lookout": {
+  "id": 1031,
+  "ident": 1031,
+  "props": 0,
+  "tgg": "lookout",
+  "types": 4
+ },
+ "Loot": {
+  "id": 4392,
+  "ident": 4392,
+  "props": 65536,
+  "tgg": "loot_pile",
+  "types": 2
+ },
+ "Looting": {
+  "id": 4420,
+  "ident": 4420,
+  "props": 0,
+  "tgg": "looting",
+  "types": 1024
+ },
+ "Lost Arts": {
+  "id": 2862,
+  "ident": 2862,
+  "props": 0,
+  "tgg": "lost_arts",
+  "types": 1024
+ },
+ "Lost City": {
+  "id": 2838,
+  "ident": 2838,
+  "props": 0,
+  "tgg": "lost_city",
+  "types": 4
+ },
+ "Lost in the Woods": {
+  "id": 3402,
+  "ident": 3402,
+  "props": 0,
+  "tgg": "lost_in_the_woods",
+  "types": 1073741824
+ },
+ "Lucky Coin": {
+  "id": 3367,
+  "ident": 3367,
+  "props": 0,
+  "tgg": "lucky_coin",
+  "types": 2097154
+ },
+ "Lurker": {
+  "id": 769,
+  "ident": 769,
+  "props": 0,
+  "tgg": "lurker",
+  "types": 4
+ },
+ "Madman": {
+  "id": 2348,
+  "ident": 2348,
+  "props": 65536,
+  "tgg": "madman",
+  "types": 4
+ },
+ "Maelstrom": {
+  "id": 4419,
+  "ident": 4419,
+  "props": 0,
+  "tgg": "maelstrom",
+  "types": 1024
+ },
+ "Magic Lamp": {
+  "id": 3362,
+  "ident": 3362,
+  "props": 0,
+  "tgg": "magic_lamp",
+  "types": 2097154
+ },
+ "Magnate": {
+  "id": 1570,
+  "ident": 1570,
+  "props": 0,
+  "tgg": "magnate",
+  "types": 4
+ },
+ "Magpie": {
+  "id": 2827,
+  "ident": 2827,
+  "props": 0,
+  "tgg": "magpie",
+  "types": 4
+ },
+ "Mandarin": {
+  "id": 2069,
+  "ident": 2069,
+  "props": 0,
+  "tgg": "mandarin",
+  "types": 4
+ },
+ "Mapmaker": {
+  "id": 4368,
+  "ident": 4368,
+  "props": 0,
+  "tgg": "mapmaker",
+  "types": 68
+ },
+ "Marauder": {
+  "id": 2319,
+  "ident": 2319,
+  "props": 0,
+  "tgg": "marauder",
+  "types": 4132
+ },
+ "March": {
+  "id": 3877,
+  "ident": 3877,
+  "props": 0,
+  "tgg": "march",
+  "types": 1024
+ },
+ "Marchland": {
+  "id": 4878,
+  "ident": 4878,
+  "props": 0,
+  "tgg": "marchland",
+  "types": 8
+ },
+ "Margrave": {
+  "id": 2070,
+  "ident": 2070,
+  "props": 0,
+  "tgg": "margrave",
+  "types": 36
+ },
+ "Market": {
+  "id": 533,
+  "ident": 533,
+  "props": 0,
+  "tgg": "market",
+  "types": 4
+ },
+ "Market Square": {
+  "id": 2310,
+  "ident": 2310,
+  "props": 0,
+  "tgg": "market_square",
+  "types": 68
+ },
+ "Market Towns": {
+  "id": 4166,
+  "ident": 4166,
+  "props": 64,
+  "tgg": "market_towns",
+  "types": 0
+ },
+ "Maroon": {
+  "id": 4369,
+  "ident": 4369,
+  "props": 0,
+  "tgg": "maroon",
+  "types": 4
+ },
+ "Marquis": {
+  "id": 4120,
+  "ident": 4120,
+  "props": 0,
+  "tgg": "marquis",
+  "types": 4
+ },
+ "Masquerade": {
+  "id": 771,
+  "ident": 771,
+  "props": 0,
+  "tgg": "masquerade",
+  "types": 4
+ },
+ "Mastermind": {
+  "id": 3863,
+  "ident": 3863,
+  "props": 0,
+  "tgg": "mastermind",
+  "types": 132
+ },
+ "Masterpiece": {
+  "id": 2563,
+  "ident": 2563,
+  "props": 0,
+  "tgg": "masterpiece",
+  "types": 2
+ },
+ "Menagerie": {
+  "id": 1794,
+  "ident": 1794,
+  "props": 0,
+  "tgg": "menagerie",
+  "types": 4
+ },
+ "Mercenary": {
+  "id": 2349,
+  "ident": 2349,
+  "props": 65536,
+  "tgg": "mercenary",
+  "types": 36
+ },
+ "Merchant": {
+  "id": 516,
+  "ident": 516,
+  "props": 0,
+  "tgg": "merchant",
+  "types": 4
+ },
+ "Merchant Camp": {
+  "id": 4099,
+  "ident": 4099,
+  "props": 0,
+  "tgg": "merchant_camp",
+  "types": 4
+ },
+ "Merchant Guild": {
+  "id": 2571,
+  "ident": 2571,
+  "props": 0,
+  "tgg": "merchant_guild",
+  "types": 4
+ },
+ "Merchant Ship": {
+  "id": 1045,
+  "ident": 1045,
+  "props": 0,
+  "tgg": "merchant_ship",
+  "types": 132
+ },
+ "Messenger": {
+  "id": 2828,
+  "ident": 2828,
+  "props": 0,
+  "tgg": "messenger",
+  "types": 4
+ },
+ "Militia": {
+  "id": 522,
+  "ident": 522,
+  "props": 0,
+  "tgg": "militia",
+  "types": 36
+ },
+ "Mill": {
+  "id": 781,
+  "ident": 781,
+  "props": 0,
+  "tgg": "mill",
+  "types": 12,
+  "vp": 1
+ },
+ "Miller": {
+  "id": 4144,
+  "ident": 4141,
+  "props": 65552,
+  "tgg": "miller",
+  "types": 4
+ },
+ "Mine": {
+  "id": 534,
+  "ident": 534,
+  "props": 0,
+  "tgg": "mine",
+  "types": 4
+ },
+ "Mining Road": {
+  "id": 4381,
+  "ident": 4381,
+  "props": 0,
+  "tgg": "mining_road",
+  "types": 4
+ },
+ "Mining Village": {
+  "id": 782,
+  "ident": 782,
+  "props": 0,
+  "tgg": "mining_village",
+  "types": 4
+ },
+ "Minion": {
+  "id": 786,
+  "ident": 786,
+  "props": 0,
+  "tgg": "minion",
+  "types": 36
+ },
+ "Mint": {
+  "id": 1549,
+  "ident": 1549,
+  "props": 0,
+  "tgg": "mint",
+  "types": 4
+ },
+ "Mirror": {
+  "id": 4414,
+  "ident": 4414,
+  "props": 0,
+  "tgg": "mirror",
+  "types": 1024
+ },
+ "Miser": {
+  "id": 2829,
+  "ident": 2829,
+  "props": 0,
+  "tgg": "miser",
+  "types": 4
+ },
+ "Miserable": {
+  "id": 3405,
+  "ident": 3405,
+  "props": 0,
+  "tgg": "miserable",
+  "types": 1073741824
+ },
+ "Misery": {
+  "id": 3398,
+  "ident": 3398,
+  "props": 0,
+  "tgg": "misery",
+  "types": 33554432
+ },
+ "Mission": {
+  "id": 2856,
+  "ident": 2856,
+  "props": 0,
+  "tgg": "mission",
+  "types": 1024
+ },
+ "Moat": {
+  "id": 514,
+  "ident": 514,
+  "props": 0,
+  "tgg": "moat",
+  "types": 68
+ },
+ "Modify": {
+  "id": 4116,
+  "ident": 4116,
+  "props": 0,
+  "tgg": "modify",
+  "types": 4
+ },
+ "Monastery": {
+  "id": 3331,
+  "ident": 3331,
+  "props": 0,
+  "tgg": "monastery",
+  "types": 262144
+ },
+ "Moneylender": {
+  "id": 523,
+  "ident": 523,
+  "props": 0,
+  "tgg": "moneylender",
+  "types": 4
+ },
+ "Monkey": {
+  "id": 1051,
+  "ident": 1051,
+  "props": 0,
+  "tgg": "monkey",
+  "types": 132
+ },
+ "Monument": {
+  "id": 1542,
+  "ident": 1542,
+  "props": 0,
+  "tgg": "monument",
+  "types": 4
+ },
+ "Mountain Folk": {
+  "id": 4167,
+  "ident": 4167,
+  "props": 64,
+  "tgg": "mountain_folk",
+  "types": 0
+ },
+ "Mountain Pass": {
+  "id": 3133,
+  "ident": 3133,
+  "props": 0,
+  "tgg": "mountain_pass",
+  "types": 536870912
+ },
+ "Mountain Shrine": {
+  "id": 4616,
+  "ident": 4616,
+  "props": 1024,
+  "tgg": "mountain_shrine",
+  "types": 4
+ },
+ "Mountain Village": {
+  "id": 3594,
+  "ident": 3594,
+  "props": 0,
+  "tgg": "mountain_village",
+  "types": 4
+ },
+ "Mountebank": {
+  "id": 1550,
+  "ident": 1550,
+  "props": 0,
+  "tgg": "mountebank",
+  "types": 36
+ },
+ "Museum": {
+  "id": 3134,
+  "ident": 3134,
+  "props": 0,
+  "tgg": "museum",
+  "types": 536870912
+ },
+ "Mystic": {
+  "id": 2333,
+  "ident": 2333,
+  "props": 0,
+  "tgg": "mystic",
+  "types": 4
+ },
+ "Native Village": {
+  "id": 1027,
+  "ident": 1027,
+  "props": 0,
+  "tgg": "native_village",
+  "types": 4
+ },
+ "Navigator": {
+  "id": 1037,
+  "ident": 1037,
+  "props": 0,
+  "tgg": "navigator",
+  "types": 4
+ },
+ "Nearby": {
+  "id": 4437,
+  "ident": 4437,
+  "props": 256,
+  "tgg": "nearby",
+  "types": 0
+ },
+ "Necromancer": {
+  "id": 3346,
+  "ident": 3346,
+  "props": 0,
+  "tgg": "necromancer",
+  "types": 4
+ },
+ "Necropolis": {
+  "id": 2346,
+  "ident": 2346,
+  "props": 65536,
+  "tgg": "necropolis",
+  "types": 16388
+ },
+ "Night Watchman": {
+  "id": 3338,
+  "ident": 3338,
+  "props": 0,
+  "tgg": "night_watchman",
+  "types": 262144
+ },
+ "Ninja": {
+  "id": 4629,
+  "ident": 4629,
+  "props": 4096,
+  "tgg": "ninja",
+  "types": 36
+ },
+ "Noble Brigand": {
+  "id": 2057,
+  "ident": 2057,
+  "props": 0,
+  "tgg": "noble_brigand",
+  "types": 36
+ },
+ "Nobles": {
+  "id": 793,
+  "ident": 793,
+  "props": 0,
+  "tgg": "nobles",
+  "types": 12,
+  "vp": 2
+ },
+ "Nomad Camp": {
+  "id": 2058,
+  "ident": 2058,
+  "props": 0,
+  "tgg": "nomad_camp",
+  "types": 4
+ },
+ "Nomads": {
+  "id": 2075,
+  "ident": 2075,
+  "props": 0,
+  "tgg": "nomads",
+  "types": 4
+ },
+ "Oasis": {
+  "id": 2052,
+  "ident": 2052,
+  "props": 0,
+  "tgg": "oasis",
+  "types": 4
+ },
+ "Obelisk": {
+  "id": 3135,
+  "ident": 3135,
+  "props": 0,
+  "tgg": "obelisk",
+  "types": 536870912
+ },
+ "Odysseys": {
+  "id": 4136,
+  "ident": 4136,
+  "props": 8,
+  "tgg": "odysseys",
+  "types": 4
+ },
+ "Old Map": {
+  "id": 4137,
+  "ident": 4136,
+  "props": 65544,
+  "tgg": "old_map",
+  "types": 4
+ },
+ "Old Witch": {
+  "id": 3599,
+  "ident": 3599,
+  "props": 0,
+  "tgg": "old_witch",
+  "types": 36
+ },
+ "Opulent Castle": {
+  "id": 3118,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "opulent_castle",
+  "types": 65548,
+  "vp": 3
+ },
+ "Oracle": {
+  "id": 2053,
+  "ident": 2053,
+  "props": 0,
+  "tgg": "oracle",
+  "types": 36
+ },
+ "Orb": {
+  "id": 4400,
+  "ident": 4400,
+  "props": 128,
+  "tgg": "orb",
+  "types": 2
+ },
+ "Orchard": {
+  "id": 3136,
+  "ident": 3136,
+  "props": 0,
+  "tgg": "orchard",
+  "types": 536870912
+ },
+ "Order of Astrologers": {
+  "id": 4168,
+  "ident": 4168,
+  "props": 64,
+  "tgg": "order_of_astrologers",
+  "types": 0
+ },
+ "Order of Masons": {
+  "id": 4169,
+  "ident": 4169,
+  "props": 64,
+  "tgg": "order_of_masons",
+  "types": 0
+ },
+ "Outpost": {
+  "id": 1046,
+  "ident": 1046,
+  "props": 0,
+  "tgg": "outpost",
+  "types": 132
+ },
+ "Overgrown Estate": {
+  "id": 2347,
+  "ident": 2347,
+  "props": 65536,
+  "tgg": "overgrown_estate",
+  "types": 16392
+ },
+ "Overlord": {
+  "id": 3074,
+  "ident": 3074,
+  "props": 16384,
+  "tgg": "overlord",
+  "types": 4
+ },
+ "Paddock": {
+  "id": 3864,
+  "ident": 3864,
+  "props": 0,
+  "tgg": "paddock",
+  "types": 4
+ },
+ "Page": {
+  "id": 2817,
+  "ident": 2817,
+  "props": 0,
+  "tgg": "page",
+  "types": 260
+ },
+ "Pageant": {
+  "id": 3616,
+  "ident": 3616,
+  "props": 0,
+  "tgg": "pageant",
+  "types": 134217728
+ },
+ "Palace": {
+  "id": 3137,
+  "ident": 3137,
+  "props": 0,
+  "tgg": "palace",
+  "types": 536870912
+ },
+ "Panic": {
+  "id": 4644,
+  "ident": 4644,
+  "props": 2048,
+  "tgg": "panic",
+  "types": 0
+ },
+ "Pasture": {
+  "id": 3364,
+  "ident": 3364,
+  "props": 0,
+  "tgg": "pasture",
+  "types": 2097162
+ },
+ "Pathfinding": {
+  "id": 2865,
+  "ident": 2865,
+  "props": 0,
+  "tgg": "pathfinding",
+  "types": 1024
+ },
+ "Patient": {
+  "id": 4432,
+  "ident": 4432,
+  "props": 256,
+  "tgg": "patient",
+  "types": 0
+ },
+ "Patrician": {
+  "id": 3078,
+  "ident": 3078,
+  "props": 0,
+  "tgg": "patrician",
+  "types": 4
+ },
+ "Patrol": {
+  "id": 787,
+  "ident": 787,
+  "props": 0,
+  "tgg": "patrol",
+  "types": 4
+ },
+ "Patron": {
+  "id": 3595,
+  "ident": 3595,
+  "props": 0,
+  "tgg": "patron",
+  "types": 68
+ },
+ "Pawn": {
+  "id": 770,
+  "ident": 770,
+  "props": 0,
+  "tgg": "pawn",
+  "types": 4
+ },
+ "Peaceful Cult": {
+  "id": 4170,
+  "ident": 4170,
+  "props": 64,
+  "tgg": "peaceful_cult",
+  "types": 0
+ },
+ "Pearl Diver": {
+  "id": 1028,
+  "ident": 1028,
+  "props": 0,
+  "tgg": "pearl_diver",
+  "types": 4
+ },
+ "Peasant": {
+  "id": 2818,
+  "ident": 2818,
+  "props": 0,
+  "tgg": "peasant",
+  "types": 260
+ },
+ "Peddler": {
+  "id": 1562,
+  "ident": 1562,
+  "props": 0,
+  "tgg": "peddler",
+  "types": 4
+ },
+ "Pendant": {
+  "id": 4382,
+  "ident": 4382,
+  "props": 0,
+  "tgg": "pendant",
+  "types": 2
+ },
+ "Peril": {
+  "id": 4415,
+  "ident": 4415,
+  "props": 0,
+  "tgg": "peril",
+  "types": 1024
+ },
+ "Philosopher's Stone": {
+  "id": 1289,
+  "ident": 1289,
+  "props": 0,
+  "tgg": "philosophers_stone",
+  "types": 2
+ },
+ "Piazza": {
+  "id": 3627,
+  "ident": 3627,
+  "props": 0,
+  "tgg": "piazza",
+  "types": 134217728
+ },
+ "Pickaxe": {
+  "id": 4383,
+  "ident": 4383,
+  "props": 0,
+  "tgg": "pickaxe",
+  "types": 2
+ },
+ "Pilgrim": {
+  "id": 4384,
+  "ident": 4384,
+  "props": 0,
+  "tgg": "pilgrim",
+  "types": 4
+ },
+ "Pilgrimage": {
+  "id": 2857,
+  "ident": 2857,
+  "props": 0,
+  "tgg": "pilgrimage",
+  "types": 1024
+ },
+ "Pillage": {
+  "id": 2334,
+  "ident": 2334,
+  "props": 0,
+  "tgg": "pillage",
+  "types": 36
+ },
+ "Pious": {
+  "id": 4433,
+  "ident": 4433,
+  "props": 256,
+  "tgg": "pious",
+  "types": 0
+ },
+ "Pirate": {
+  "id": 1057,
+  "ident": 1057,
+  "props": 0,
+  "tgg": "pirate",
+  "types": 196
+ },
+ "Pirate Ship": {
+  "id": 1038,
+  "ident": 1038,
+  "props": 0,
+  "tgg": "pirate_ship",
+  "types": 36
+ },
+ "Pixie": {
+  "id": 3332,
+  "ident": 3332,
+  "props": 0,
+  "tgg": "pixie",
+  "types": 524292
+ },
+ "Plague": {
+  "id": 3399,
+  "ident": 3399,
+  "props": 0,
+  "tgg": "plague",
+  "types": 33554432
+ },
+ "Plan": {
+  "id": 2855,
+  "ident": 2855,
+  "props": 0,
+  "tgg": "plan",
+  "types": 1024
+ },
+ "Plateau Shepherds": {
+  "id": 4171,
+  "ident": 4171,
+  "props": 64,
+  "tgg": "plateau_shepherds",
+  "types": 0
+ },
+ "Platinum": {
+  "id": 1536,
+  "ident": 1536,
+  "props": 131072,
+  "tgg": "platinum",
+  "types": 2
+ },
+ "Plaza": {
+  "id": 2565,
+  "ident": 2565,
+  "props": 0,
+  "tgg": "plaza",
+  "types": 4
+ },
+ "Plunder": {
+  "id": 3077,
+  "ident": 3076,
+  "props": 65536,
+  "tgg": "plunder",
+  "types": 2
+ },
+ "Poacher": {
+  "id": 524,
+  "ident": 524,
+  "props": 0,
+  "tgg": "poacher",
+  "types": 4
+ },
+ "Poet": {
+  "id": 4617,
+  "ident": 4617,
+  "props": 1024,
+  "tgg": "poet",
+  "types": 4
+ },
+ "Pooka": {
+  "id": 3354,
+  "ident": 3354,
+  "props": 0,
+  "tgg": "pooka",
+  "types": 4
+ },
+ "Poor House": {
+  "id": 2304,
+  "ident": 2304,
+  "props": 0,
+  "tgg": "poor_house",
+  "types": 4
+ },
+ "Populate": {
+  "id": 3889,
+  "ident": 3889,
+  "props": 0,
+  "tgg": "populate",
+  "types": 1024
+ },
+ "Port": {
+  "id": 2830,
+  "ident": 2830,
+  "props": 0,
+  "tgg": "port",
+  "types": 4
+ },
+ "Possession": {
+  "id": 1292,
+  "ident": 1292,
+  "props": 0,
+  "tgg": "possession",
+  "types": 4
+ },
+ "Potion": {
+  "id": 1280,
+  "ident": 1280,
+  "props": 131072,
+  "tgg": "potion",
+  "types": 2
+ },
+ "Pouch": {
+  "id": 3365,
+  "ident": 3365,
+  "props": 0,
+  "tgg": "pouch",
+  "types": 2097154
+ },
+ "Poverty": {
+  "id": 3400,
+  "ident": 3400,
+  "props": 0,
+  "tgg": "poverty",
+  "types": 33554432
+ },
+ "Practice": {
+  "id": 4657,
+  "ident": 4657,
+  "props": 0,
+  "tgg": "practice",
+  "types": 1024
+ },
+ "Prepare": {
+  "id": 4416,
+  "ident": 4416,
+  "props": 0,
+  "tgg": "prepare",
+  "types": 1024
+ },
+ "Priest": {
+  "id": 3596,
+  "ident": 3596,
+  "props": 0,
+  "tgg": "priest",
+  "types": 4
+ },
+ "Prince": {
+  "id": 4875,
+  "ident": 4875,
+  "props": 16384,
+  "tgg": "prince",
+  "types": 132
+ },
+ "Princess": {
+  "id": 1809,
+  "ident": 1809,
+  "props": 0,
+  "tgg": "princess",
+  "types": 2052
+ },
+ "Prize Goat": {
+  "id": 4401,
+  "ident": 4401,
+  "props": 128,
+  "tgg": "prize_goat",
+  "types": 2
+ },
+ "Procession": {
+  "id": 2320,
+  "ident": 2320,
+  "props": 0,
+  "tgg": "procession",
+  "types": 4
+ },
+ "Progress": {
+  "id": 4661,
+  "ident": 4661,
+  "props": 2048,
+  "tgg": "progress",
+  "types": 0
+ },
+ "Prosper": {
+  "id": 4422,
+  "ident": 4422,
+  "props": 0,
+  "tgg": "prosper",
+  "types": 1024
+ },
+ "Province": {
+  "id": 259,
+  "ident": 259,
+  "props": 131072,
+  "tgg": "province",
+  "types": 8,
+  "vp": 6
+ },
+ "Pursue": {
+  "id": 3873,
+  "ident": 3873,
+  "props": 0,
+  "tgg": "pursue",
+  "types": 1024
+ },
+ "Puzzle Box": {
+  "id": 4402,
+  "ident": 4402,
+  "props": 128,
+  "tgg": "puzzle_box",
+  "types": 2
+ },
+ "Quarry": {
+  "id": 1543,
+  "ident": 1543,
+  "props": 0,
+  "tgg": "quarry",
+  "types": 2
+ },
+ "Quartermaster": {
+  "id": 4385,
+  "ident": 4385,
+  "props": 0,
+  "tgg": "quartermaster",
+  "types": 132
+ },
+ "Quest": {
+  "id": 2848,
+  "ident": 2848,
+  "props": 0,
+  "tgg": "quest",
+  "types": 1024
+ },
+ "Rabble": {
+  "id": 1551,
+  "ident": 1551,
+  "props": 0,
+  "tgg": "rabble",
+  "types": 36
+ },
+ "Raid": {
+  "id": 2859,
+  "ident": 2859,
+  "props": 0,
+  "tgg": "raid",
+  "types": 1024
+ },
+ "Raider": {
+  "id": 3360,
+  "ident": 3360,
+  "props": 0,
+  "tgg": "raider",
+  "types": 262304
+ },
+ "Ranger": {
+  "id": 2831,
+  "ident": 2831,
+  "props": 0,
+  "tgg": "ranger",
+  "types": 4
+ },
+ "Rapid Expansion": {
+  "id": 4645,
+  "ident": 4645,
+  "props": 2048,
+  "tgg": "rapid_expansion",
+  "types": 0
+ },
+ "Ratcatcher": {
+  "id": 2819,
+  "ident": 2819,
+  "props": 0,
+  "tgg": "ratcatcher",
+  "types": 516
+ },
+ "Rats": {
+  "id": 2321,
+  "ident": 2321,
+  "props": 0,
+  "tgg": "rats",
+  "types": 4
+ },
+ "Raze": {
+  "id": 2820,
+  "ident": 2820,
+  "props": 0,
+  "tgg": "raze",
+  "types": 4
+ },
+ "Reap": {
+  "id": 3886,
+  "ident": 3886,
+  "props": 0,
+  "tgg": "reap",
+  "types": 1024
+ },
+ "Rebuild": {
+  "id": 2335,
+  "ident": 2335,
+  "props": 0,
+  "tgg": "rebuild",
+  "types": 4
+ },
+ "Receive Tribute": {
+  "id": 4664,
+  "ident": 4664,
+  "props": 0,
+  "tgg": "receive_tribute",
+  "types": 1024
+ },
+ "Reckless": {
+  "id": 4434,
+  "ident": 4434,
+  "props": 256,
+  "tgg": "reckless",
+  "types": 0
+ },
+ "Recruiter": {
+  "id": 3600,
+  "ident": 3600,
+  "props": 0,
+  "tgg": "recruiter",
+  "types": 4
+ },
+ "Relic": {
+  "id": 2839,
+  "ident": 2839,
+  "props": 0,
+  "tgg": "relic",
+  "types": 34
+ },
+ "Remake": {
+  "id": 1797,
+  "ident": 1797,
+  "props": 0,
+  "tgg": "remake",
+  "types": 4
+ },
+ "Remodel": {
+  "id": 525,
+  "ident": 525,
+  "props": 0,
+  "tgg": "remodel",
+  "types": 4
+ },
+ "Renown": {
+  "id": 1822,
+  "ident": 1822,
+  "props": 512,
+  "tgg": "renown",
+  "types": 4
+ },
+ "Replace": {
+  "id": 788,
+  "ident": 788,
+  "props": 0,
+  "tgg": "replace",
+  "types": 36
+ },
+ "Research": {
+  "id": 3597,
+  "ident": 3597,
+  "props": 0,
+  "tgg": "research",
+  "types": 132
+ },
+ "Rice": {
+  "id": 4633,
+  "ident": 4633,
+  "props": 0,
+  "tgg": "rice",
+  "types": 2
+ },
+ "Rice Broker": {
+  "id": 4625,
+  "ident": 4625,
+  "props": 0,
+  "tgg": "rice_broker",
+  "types": 4
+ },
+ "Rich": {
+  "id": 4435,
+  "ident": 4435,
+  "props": 256,
+  "tgg": "rich",
+  "types": 0
+ },
+ "Ride": {
+  "id": 3874,
+  "ident": 3874,
+  "props": 0,
+  "tgg": "ride",
+  "types": 1024
+ },
+ "Ritual": {
+  "id": 3108,
+  "ident": 3108,
+  "props": 0,
+  "tgg": "ritual",
+  "types": 1024
+ },
+ "River Shrine": {
+  "id": 4618,
+  "ident": 4618,
+  "props": 1024,
+  "tgg": "river_shrine",
+  "types": 4
+ },
+ "Riverboat": {
+  "id": 4667,
+  "ident": 4667,
+  "props": 0,
+  "tgg": "riverboat",
+  "types": 132
+ },
+ "Road Network": {
+  "id": 3628,
+  "ident": 3628,
+  "props": 0,
+  "tgg": "road_network",
+  "types": 134217728
+ },
+ "Rocks": {
+  "id": 3084,
+  "ident": 3083,
+  "props": 65536,
+  "tgg": "rocks",
+  "types": 2
+ },
+ "Rogue": {
+  "id": 2336,
+  "ident": 2336,
+  "props": 0,
+  "tgg": "rogue",
+  "types": 36
+ },
+ "Ronin": {
+  "id": 4627,
+  "ident": 4627,
+  "props": 4096,
+  "tgg": "ronin",
+  "types": 4
+ },
+ "Root Cellar": {
+  "id": 4610,
+  "ident": 4610,
+  "props": 0,
+  "tgg": "root_cellar",
+  "types": 4
+ },
+ "Rope": {
+  "id": 4370,
+  "ident": 4370,
+  "props": 0,
+  "tgg": "rope",
+  "types": 130
+ },
+ "Royal Blacksmith": {
+  "id": 3075,
+  "ident": 3075,
+  "props": 0,
+  "tgg": "royal_blacksmith",
+  "types": 4
+ },
+ "Royal Carriage": {
+  "id": 2840,
+  "ident": 2840,
+  "props": 0,
+  "tgg": "royal_carriage",
+  "types": 516
+ },
+ "Royal Galley": {
+  "id": 4106,
+  "ident": 4106,
+  "props": 0,
+  "tgg": "royal_galley",
+  "types": 132
+ },
+ "Royal Seal": {
+  "id": 1552,
+  "ident": 1552,
+  "props": 0,
+  "tgg": "royal_seal",
+  "types": 2
+ },
+ "Ruined Library": {
+  "id": 2341,
+  "ident": 2341,
+  "props": 65536,
+  "tgg": "ruined_library",
+  "types": 32772
+ },
+ "Ruined Market": {
+  "id": 2342,
+  "ident": 2342,
+  "props": 65536,
+  "tgg": "ruined_market",
+  "types": 32772
+ },
+ "Ruined Village": {
+  "id": 2343,
+  "ident": 2343,
+  "props": 65536,
+  "tgg": "ruined_village",
+  "types": 32772
+ },
+ "Ruins": {
+  "id": 2339,
+  "ident": 2339,
+  "props": 65536,
+  "tgg": "ruins",
+  "types": 32772
+ },
+ "Rush": {
+  "id": 4411,
+  "ident": 4411,
+  "props": 0,
+  "tgg": "rush",
+  "types": 1024
+ },
+ "Rustic Village": {
+  "id": 4619,
+  "ident": 4619,
+  "props": 1024,
+  "tgg": "rustic_village",
+  "types": 4
+ },
+ "Saboteur": {
+  "id": 798,
+  "ident": 798,
+  "props": 0,
+  "tgg": "saboteur",
+  "types": 36
+ },
+ "Sack of Loot": {
+  "id": 4390,
+  "ident": 4390,
+  "props": 0,
+  "tgg": "sack_of_loot",
+  "types": 2
+ },
+ "Sacred Grove": {
+  "id": 3355,
+  "ident": 3355,
+  "props": 0,
+  "tgg": "sacred_grove",
+  "types": 524292
+ },
+ "Sacrifice": {
+  "id": 3090,
+  "ident": 3090,
+  "props": 0,
+  "tgg": "sacrifice",
+  "types": 4
+ },
+ "Sage": {
+  "id": 2311,
+  "ident": 2311,
+  "props": 0,
+  "tgg": "sage",
+  "types": 4
+ },
+ "Sailor": {
+  "id": 1052,
+  "ident": 1052,
+  "props": 0,
+  "tgg": "sailor",
+  "types": 132
+ },
+ "Salt the Earth": {
+  "id": 3109,
+  "ident": 3109,
+  "props": 0,
+  "tgg": "salt_the_earth",
+  "types": 1024
+ },
+ "Salvager": {
+  "id": 1039,
+  "ident": 1039,
+  "props": 0,
+  "tgg": "salvager",
+  "types": 4
+ },
+ "Samurai": {
+  "id": 4628,
+  "ident": 4628,
+  "props": 0,
+  "tgg": "samurai",
+  "types": 164
+ },
+ "Sanctuary": {
+  "id": 3865,
+  "ident": 3865,
+  "props": 0,
+  "tgg": "sanctuary",
+  "types": 4
+ },
+ "Sauna": {
+  "id": 4869,
+  "ident": 4869,
+  "props": 0,
+  "tgg": "sauna",
+  "types": 4
+ },
+ "Save": {
+  "id": 2849,
+  "ident": 2849,
+  "props": 0,
+  "tgg": "save",
+  "types": 1024
+ },
+ "Scavenger": {
+  "id": 2322,
+  "ident": 2322,
+  "props": 0,
+  "tgg": "scavenger",
+  "types": 4
+ },
+ "Scepter": {
+  "id": 3601,
+  "ident": 3601,
+  "props": 16384,
+  "tgg": "scepter",
+  "types": 2
+ },
+ "Scheme": {
+  "id": 2054,
+  "ident": 2054,
+  "props": 0,
+  "tgg": "scheme",
+  "types": 4
+ },
+ "Scholar": {
+  "id": 3602,
+  "ident": 3602,
+  "props": 0,
+  "tgg": "scholar",
+  "types": 4
+ },
+ "Scout": {
+  "id": 797,
+  "ident": 797,
+  "props": 0,
+  "tgg": "scout",
+  "types": 4
+ },
+ "Scouting Party": {
+  "id": 2850,
+  "ident": 2850,
+  "props": 0,
+  "tgg": "scouting_party",
+  "types": 1024
+ },
+ "Scrap": {
+  "id": 3845,
+  "ident": 3845,
+  "props": 0,
+  "tgg": "scrap",
+  "types": 4
+ },
+ "Scrounge": {
+  "id": 4417,
+  "ident": 4417,
+  "props": 0,
+  "tgg": "scrounge",
+  "types": 1024
+ },
+ "Scrying Pool": {
+  "id": 1285,
+  "ident": 1285,
+  "props": 0,
+  "tgg": "scrying_pool",
+  "types": 36
+ },
+ "Sculptor": {
+  "id": 3603,
+  "ident": 3603,
+  "props": 0,
+  "tgg": "sculptor",
+  "types": 4
+ },
+ "Sea Chart": {
+  "id": 1053,
+  "ident": 1053,
+  "props": 0,
+  "tgg": "sea_chart",
+  "types": 4
+ },
+ "Sea Hag": {
+  "id": 1040,
+  "ident": 1040,
+  "props": 0,
+  "tgg": "sea_hag",
+  "types": 36
+ },
+ "Sea Trade": {
+  "id": 4655,
+  "ident": 4655,
+  "props": 0,
+  "tgg": "sea_trade",
+  "types": 1024
+ },
+ "Sea Witch": {
+  "id": 1058,
+  "ident": 1058,
+  "props": 0,
+  "tgg": "sea_witch",
+  "types": 164
+ },
+ "Search": {
+  "id": 4356,
+  "ident": 4356,
+  "props": 0,
+  "tgg": "search",
+  "types": 132
+ },
+ "Seaway": {
+  "id": 2860,
+  "ident": 2860,
+  "props": 0,
+  "tgg": "seaway",
+  "types": 1024
+ },
+ "Secluded Shrine": {
+  "id": 4357,
+  "ident": 4357,
+  "props": 0,
+  "tgg": "secluded_shrine",
+  "types": 132
+ },
+ "Secret Cave": {
+  "id": 3339,
+  "ident": 3339,
+  "props": 0,
+  "tgg": "secret_cave",
+  "types": 132
+ },
+ "Secret Chamber": {
+  "id": 794,
+  "ident": 794,
+  "props": 0,
+  "tgg": "secret_chamber",
+  "types": 68
+ },
+ "Secret Passage": {
+  "id": 783,
+  "ident": 783,
+  "props": 0,
+  "tgg": "secret_passage",
+  "types": 4
+ },
+ "Seer": {
+  "id": 3604,
+  "ident": 3604,
+  "props": 0,
+  "tgg": "seer",
+  "types": 4
+ },
+ "Seize the Day": {
+  "id": 3882,
+  "ident": 3882,
+  "props": 0,
+  "tgg": "seize_the_day",
+  "types": 1024
+ },
+ "Sentinel": {
+  "id": 4100,
+  "ident": 4100,
+  "props": 0,
+  "tgg": "sentinel",
+  "types": 4
+ },
+ "Sentry": {
+  "id": 535,
+  "ident": 535,
+  "props": 0,
+  "tgg": "sentry",
+  "types": 4
+ },
+ "Settlers": {
+  "id": 3080,
+  "ident": 3080,
+  "props": 0,
+  "tgg": "settlers",
+  "types": 4
+ },
+ "Sewers": {
+  "id": 3617,
+  "ident": 3617,
+  "props": 0,
+  "tgg": "sewers",
+  "types": 134217728
+ },
+ "Sextant": {
+  "id": 4403,
+  "ident": 4403,
+  "props": 128,
+  "tgg": "sextant",
+  "types": 2
+ },
+ "Shaman": {
+  "id": 4386,
+  "ident": 4386,
+  "props": 0,
+  "tgg": "shaman",
+  "types": 4
+ },
+ "Shanty Town": {
+  "id": 772,
+  "ident": 772,
+  "props": 0,
+  "tgg": "shanty_town",
+  "types": 4
+ },
+ "Sheepdog": {
+  "id": 3846,
+  "ident": 3846,
+  "props": 0,
+  "tgg": "sheepdog",
+  "types": 68
+ },
+ "Shepherd": {
+  "id": 3347,
+  "ident": 3347,
+  "props": 0,
+  "tgg": "shepherd",
+  "types": 4
+ },
+ "Shield": {
+  "id": 4404,
+  "ident": 4404,
+  "props": 128,
+  "tgg": "shield",
+  "types": 66
+ },
+ "Shop": {
+  "id": 1812,
+  "ident": 1812,
+  "props": 0,
+  "tgg": "shop",
+  "types": 4
+ },
+ "Shy": {
+  "id": 4436,
+  "ident": 4436,
+  "props": 256,
+  "tgg": "shy",
+  "types": 0
+ },
+ "Sibyl": {
+  "id": 4125,
+  "ident": 4121,
+  "props": 65537,
+  "tgg": "sibyl",
+  "types": 4
+ },
+ "Sickness": {
+  "id": 4647,
+  "ident": 4647,
+  "props": 2048,
+  "tgg": "sickness",
+  "types": 0
+ },
+ "Silk Merchant": {
+  "id": 3598,
+  "ident": 3598,
+  "props": 0,
+  "tgg": "silk_merchant",
+  "types": 4
+ },
+ "Silk Road": {
+  "id": 2059,
+  "ident": 2059,
+  "props": 0,
+  "tgg": "silk_road",
+  "types": 8
+ },
+ "Silos": {
+  "id": 3621,
+  "ident": 3621,
+  "props": 0,
+  "tgg": "silos",
+  "types": 134217728
+ },
+ "Silver": {
+  "id": 261,
+  "ident": 261,
+  "props": 131072,
+  "tgg": "silver",
+  "types": 2
+ },
+ "Silver Mine": {
+  "id": 4387,
+  "ident": 4387,
+  "props": 0,
+  "tgg": "silver_mine",
+  "types": 2
+ },
+ "Sinister Plot": {
+  "id": 3622,
+  "ident": 3622,
+  "props": 0,
+  "tgg": "sinister_plot",
+  "types": 134217728
+ },
+ "Sir Bailey": {
+  "id": 2356,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "sir_bailey",
+  "types": 8228
+ },
+ "Sir Destry": {
+  "id": 2357,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "sir_destry",
+  "types": 8228
+ },
+ "Sir Martin": {
+  "id": 2358,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "sir_martin",
+  "types": 8228
+ },
+ "Sir Michael": {
+  "id": 2359,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "sir_michael",
+  "types": 8228
+ },
+ "Sir Vander": {
+  "id": 2360,
+  "ident": 2332,
+  "props": 65536,
+  "tgg": "sir_vander",
+  "types": 8228
+ },
+ "Siren": {
+  "id": 4358,
+  "ident": 4358,
+  "props": 0,
+  "tgg": "siren",
+  "types": 164
+ },
+ "Skirmisher": {
+  "id": 4117,
+  "ident": 4117,
+  "props": 0,
+  "tgg": "skirmisher",
+  "types": 36
+ },
+ "Skulk": {
+  "id": 3348,
+  "ident": 3348,
+  "props": 0,
+  "tgg": "skulk",
+  "types": 1048612
+ },
+ "Sleigh": {
+  "id": 3841,
+  "ident": 3841,
+  "props": 0,
+  "tgg": "sleigh",
+  "types": 68
+ },
+ "Small Castle": {
+  "id": 3116,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "small_castle",
+  "types": 65548,
+  "vp": 2
+ },
+ "Smithy": {
+  "id": 526,
+  "ident": 526,
+  "props": 0,
+  "tgg": "smithy",
+  "types": 4
+ },
+ "Smugglers": {
+  "id": 1032,
+  "ident": 1032,
+  "props": 0,
+  "tgg": "smugglers",
+  "types": 4
+ },
+ "Snake Witch": {
+  "id": 4609,
+  "ident": 4609,
+  "props": 0,
+  "tgg": "snake_witch",
+  "types": 36
+ },
+ "Snowy Village": {
+  "id": 3847,
+  "ident": 3847,
+  "props": 0,
+  "tgg": "snowy_village",
+  "types": 4
+ },
+ "Soldier": {
+  "id": 2866,
+  "ident": 2866,
+  "props": 65536,
+  "tgg": "soldier",
+  "types": 292
+ },
+ "Soothsayer": {
+  "id": 2572,
+  "ident": 2572,
+  "props": 0,
+  "tgg": "soothsayer",
+  "types": 36
+ },
+ "Sorcerer": {
+  "id": 4149,
+  "ident": 4146,
+  "props": 65568,
+  "tgg": "sorcerer",
+  "types": 36
+ },
+ "Sorceress": {
+  "id": 4124,
+  "ident": 4121,
+  "props": 65537,
+  "tgg": "sorceress",
+  "types": 36
+ },
+ "Souk": {
+  "id": 2080,
+  "ident": 2080,
+  "props": 0,
+  "tgg": "souk",
+  "types": 4
+ },
+ "Specialist": {
+  "id": 4118,
+  "ident": 4118,
+  "props": 0,
+  "tgg": "specialist",
+  "types": 4
+ },
+ "Spell Scroll": {
+  "id": 4405,
+  "ident": 4405,
+  "props": 128,
+  "tgg": "spell_scroll",
+  "types": 6
+ },
+ "Spice Merchant": {
+  "id": 2060,
+  "ident": 2060,
+  "props": 0,
+  "tgg": "spice_merchant",
+  "types": 4
+ },
+ "Spices": {
+  "id": 3605,
+  "ident": 3605,
+  "props": 0,
+  "tgg": "spices",
+  "types": 2
+ },
+ "Spoils": {
+  "id": 2350,
+  "ident": 2350,
+  "props": 65536,
+  "tgg": "spoils",
+  "types": 2
+ },
+ "Sprawling Castle": {
+  "id": 3119,
+  "ident": 3082,
+  "props": 65536,
+  "tgg": "sprawling_castle",
+  "types": 65544,
+  "vp": 4
+ },
+ "Spy": {
+  "id": 541,
+  "ident": 541,
+  "props": 0,
+  "tgg": "spy",
+  "types": 36
+ },
+ "Squire": {
+  "id": 2306,
+  "ident": 2306,
+  "props": 0,
+  "tgg": "squire",
+  "types": 4
+ },
+ "Stables": {
+  "id": 2071,
+  "ident": 2071,
+  "props": 0,
+  "tgg": "stables",
+  "types": 4
+ },
+ "Staff": {
+  "id": 4406,
+  "ident": 4406,
+  "props": 128,
+  "tgg": "staff",
+  "types": 2
+ },
+ "Stampede": {
+  "id": 3885,
+  "ident": 3885,
+  "props": 0,
+  "tgg": "stampede",
+  "types": 1024
+ },
+ "Star Chart": {
+  "id": 3618,
+  "ident": 3618,
+  "props": 0,
+  "tgg": "star_chart",
+  "types": 134217728
+ },
+ "Stash": {
+  "id": 4873,
+  "ident": 4873,
+  "props": 0,
+  "tgg": "stash",
+  "types": 2
+ },
+ "Steward": {
+  "id": 773,
+  "ident": 773,
+  "props": 0,
+  "tgg": "steward",
+  "types": 4
+ },
+ "Stockpile": {
+  "id": 3848,
+  "ident": 3848,
+  "props": 0,
+  "tgg": "stockpile",
+  "types": 2
+ },
+ "Stonemason": {
+  "id": 2561,
+  "ident": 2561,
+  "props": 0,
+  "tgg": "stonemason",
+  "types": 4
+ },
+ "Storeroom": {
+  "id": 2312,
+  "ident": 2312,
+  "props": 0,
+  "tgg": "storeroom",
+  "types": 4
+ },
+ "Storyteller": {
+  "id": 2841,
+  "ident": 2841,
+  "props": 0,
+  "tgg": "storyteller",
+  "types": 4
+ },
+ "Stowaway": {
+  "id": 4359,
+  "ident": 4359,
+  "props": 0,
+  "tgg": "stowaway",
+  "types": 196
+ },
+ "Stronghold": {
+  "id": 4135,
+  "ident": 4131,
+  "props": 65540,
+  "tgg": "stronghold",
+  "types": 140,
+  "vp": 2
+ },
+ "Student": {
+  "id": 4147,
+  "ident": 4146,
+  "props": 65568,
+  "tgg": "student",
+  "types": 2147483652
+ },
+ "Summon": {
+  "id": 4876,
+  "ident": 4876,
+  "props": 0,
+  "tgg": "summon",
+  "types": 1024
+ },
+ "Sunken Treasure": {
+  "id": 4139,
+  "ident": 4136,
+  "props": 65544,
+  "tgg": "sunken_treasure",
+  "types": 2
+ },
+ "Supplies": {
+  "id": 3842,
+  "ident": 3842,
+  "props": 0,
+  "tgg": "supplies",
+  "types": 2
+ },
+ "Survivors": {
+  "id": 2344,
+  "ident": 2344,
+  "props": 65536,
+  "tgg": "survivors",
+  "types": 32772
+ },
+ "Swamp Hag": {
+  "id": 2842,
+  "ident": 2842,
+  "props": 0,
+  "tgg": "swamp_hag",
+  "types": 164
+ },
+ "Swamp Shacks": {
+  "id": 4360,
+  "ident": 4360,
+  "props": 0,
+  "tgg": "swamp_shacks",
+  "types": 4
+ },
+ "Swap": {
+  "id": 4119,
+  "ident": 4119,
+  "props": 0,
+  "tgg": "swap",
+  "types": 4
+ },
+ "Swashbuckler": {
+  "artifacts": [
+   "Treasure Chest"
+  ],
+  "id": 3606,
+  "ident": 3606,
+  "props": 0,
+  "tgg": "swashbuckler",
+  "types": 4
+ },
+ "Swindler": {
+  "id": 774,
+  "ident": 774,
+  "props": 0,
+  "tgg": "swindler",
+  "types": 36
+ },
+ "Sword": {
+  "id": 4407,
+  "ident": 4407,
+  "props": 128,
+  "tgg": "sword",
+  "types": 34
+ },
+ "Sycophant": {
+  "id": 4097,
+  "ident": 4097,
+  "props": 0,
+  "tgg": "sycophant",
+  "types": 2147483652
+ },
+ "Tactician": {
+  "id": 1047,
+  "ident": 1047,
+  "props": 0,
+  "tgg": "tactician",
+  "types": 132
+ },
+ "Talisman": {
+  "id": 1544,
+  "ident": 1544,
+  "props": 0,
+  "tgg": "talisman",
+  "types": 2
+ },
+ "Tanuki": {
+  "id": 4668,
+  "ident": 4668,
+  "props": 4096,
+  "tgg": "tanuki",
+  "types": 4
+ },
+ "Taskmaster": {
+  "id": 4361,
+  "ident": 4361,
+  "props": 0,
+  "tgg": "taskmaster",
+  "types": 132
+ },
+ "Tax": {
+  "id": 3106,
+  "ident": 3106,
+  "props": 0,
+  "tgg": "tax",
+  "types": 1024
+ },
+ "Taxman": {
+  "id": 2566,
+  "ident": 2566,
+  "props": 0,
+  "tgg": "taxman",
+  "types": 36
+ },
+ "Tea House": {
+  "id": 4626,
+  "ident": 4626,
+  "props": 1024,
+  "tgg": "tea_house",
+  "types": 4
+ },
+ "Teacher": {
+  "id": 2872,
+  "ident": 2872,
+  "props": 65536,
+  "tgg": "teacher",
+  "types": 516
+ },
+ "Temple": {
+  "id": 3091,
+  "ident": 3091,
+  "props": 0,
+  "tgg": "temple",
+  "types": 131076
+ },
+ "Tent": {
+  "id": 4132,
+  "ident": 4131,
+  "props": 65540,
+  "tgg": "tent",
+  "types": 4
+ },
+ "Territory": {
+  "id": 4130,
+  "ident": 4126,
+  "props": 65538,
+  "tgg": "territory",
+  "types": 8
+ },
+ "The Earth's Gift": {
+  "id": 3377,
+  "ident": 3377,
+  "props": 0,
+  "tgg": "the_earths_gift",
+  "types": 16777216
+ },
+ "The Field's Gift": {
+  "id": 3378,
+  "ident": 3378,
+  "props": 0,
+  "tgg": "the_fields_gift",
+  "types": 16777216
+ },
+ "The Flame's Gift": {
+  "id": 3379,
+  "ident": 3379,
+  "props": 0,
+  "tgg": "the_flames_gift",
+  "types": 16777216
+ },
+ "The Forest's Gift": {
+  "id": 3380,
+  "ident": 3380,
+  "props": 0,
+  "tgg": "the_forests_gift",
+  "types": 16777216
+ },
+ "The Moon's Gift": {
+  "id": 3381,
+  "ident": 3381,
+  "props": 0,
+  "tgg": "the_moons_gift",
+  "types": 16777216
+ },
+ "The Mountain's Gift": {
+  "id": 3382,
+  "ident": 3382,
+  "props": 0,
+  "tgg": "the_mountains_gift",
+  "types": 16777216
+ },
+ "The River's Gift": {
+  "id": 3383,
+  "ident": 3383,
+  "props": 0,
+  "tgg": "the_rivers_gift",
+  "types": 16777216
+ },
+ "The Sea's Gift": {
+  "id": 3384,
+  "ident": 3384,
+  "props": 0,
+  "tgg": "the_seas_gift",
+  "types": 16777216
+ },
+ "The Sky's Gift": {
+  "id": 3385,
+  "ident": 3385,
+  "props": 0,
+  "tgg": "the_skys_gift",
+  "types": 16777216
+ },
+ "The Sun's Gift": {
+  "id": 3386,
+  "ident": 3386,
+  "props": 0,
+  "tgg": "the_suns_gift",
+  "types": 16777216
+ },
+ "The Swamp's Gift": {
+  "id": 3387,
+  "ident": 3387,
+  "props": 0,
+  "tgg": "the_swamps_gift",
+  "types": 16777216
+ },
+ "The Wind's Gift": {
+  "id": 3388,
+  "ident": 3388,
+  "props": 0,
+  "tgg": "the_winds_gift",
+  "types": 16777216
+ },
+ "Thief": {
+  "id": 542,
+  "ident": 542,
+  "props": 0,
+  "tgg": "thief",
+  "types": 36
+ },
+ "Throne Room": {
+  "id": 527,
+  "ident": 527,
+  "props": 0,
+  "tgg": "throne_room",
+  "types": 4
+ },
+ "Tiara": {
+  "id": 1566,
+  "ident": 1566,
+  "props": 0,
+  "tgg": "tiara",
+  "types": 2
+ },
+ "Tide Pools": {
+  "id": 1055,
+  "ident": 1055,
+  "props": 0,
+  "tgg": "tide_pools",
+  "types": 132
+ },
+ "Tireless": {
+  "id": 4425,
+  "ident": 4425,
+  "props": 256,
+  "tgg": "tireless",
+  "types": 0
+ },
+ "Toil": {
+  "id": 3875,
+  "ident": 3875,
+  "props": 0,
+  "tgg": "toil",
+  "types": 1024
+ },
+ "Tomb": {
+  "id": 3138,
+  "ident": 3138,
+  "props": 0,
+  "tgg": "tomb",
+  "types": 536870912
+ },
+ "Tools": {
+  "id": 4371,
+  "ident": 4371,
+  "props": 0,
+  "tgg": "tools",
+  "types": 2
+ },
+ "Tormentor": {
+  "id": 3356,
+  "ident": 3356,
+  "props": 0,
+  "tgg": "tormentor",
+  "types": 1048612
+ },
+ "Torturer": {
+  "id": 789,
+  "ident": 789,
+  "props": 0,
+  "tgg": "torturer",
+  "types": 36
+ },
+ "Tournament": {
+  "id": 1798,
+  "ident": 1798,
+  "props": 0,
+  "tgg": "tournament",
+  "types": 4
+ },
+ "Tower": {
+  "id": 3139,
+  "ident": 3139,
+  "props": 0,
+  "tgg": "tower",
+  "types": 536870912
+ },
+ "Town": {
+  "id": 4107,
+  "ident": 4107,
+  "props": 0,
+  "tgg": "town",
+  "types": 4
+ },
+ "Town Crier": {
+  "id": 4142,
+  "ident": 4141,
+  "props": 65552,
+  "tgg": "town_crier",
+  "types": 4
+ },
+ "Townsfolk": {
+  "id": 4141,
+  "ident": 4141,
+  "props": 16,
+  "tgg": "townsfolk",
+  "types": 4
+ },
+ "Tracker": {
+  "id": 3333,
+  "ident": 3333,
+  "props": 0,
+  "tgg": "tracker",
+  "types": 524292
+ },
+ "Trade": {
+  "id": 2861,
+  "ident": 2861,
+  "props": 0,
+  "tgg": "trade",
+  "types": 1024
+ },
+ "Trade Route": {
+  "id": 1539,
+  "ident": 1539,
+  "props": 0,
+  "tgg": "trade_route",
+  "types": 4
+ },
+ "Trader": {
+  "id": 2061,
+  "ident": 2061,
+  "props": 0,
+  "tgg": "trader",
+  "types": 68
+ },
+ "Trading Post": {
+  "id": 790,
+  "ident": 790,
+  "props": 0,
+  "tgg": "trading_post",
+  "types": 4
+ },
+ "Tragic Hero": {
+  "id": 3357,
+  "ident": 3357,
+  "props": 0,
+  "tgg": "tragic_hero",
+  "types": 4
+ },
+ "Trail": {
+  "id": 2076,
+  "ident": 2076,
+  "props": 0,
+  "tgg": "trail",
+  "types": 68
+ },
+ "Training": {
+  "id": 2863,
+  "ident": 2863,
+  "props": 0,
+  "tgg": "training",
+  "types": 1024
+ },
+ "Transmogrify": {
+  "id": 2832,
+  "ident": 2832,
+  "props": 0,
+  "tgg": "transmogrify",
+  "types": 516
+ },
+ "Transmute": {
+  "id": 1281,
+  "ident": 1281,
+  "props": 0,
+  "tgg": "transmute",
+  "types": 4
+ },
+ "Transport": {
+  "id": 3878,
+  "ident": 3878,
+  "props": 0,
+  "tgg": "transport",
+  "types": 1024
+ },
+ "Trappers' Lodge": {
+  "id": 4172,
+  "ident": 4172,
+  "props": 64,
+  "tgg": "trappers_lodge",
+  "types": 0
+ },
+ "Travelling Fair": {
+  "id": 2851,
+  "ident": 2851,
+  "props": 0,
+  "tgg": "travelling_fair",
+  "types": 1024
+ },
+ "Treasure Chest": {
+  "id": 3613,
+  "ident": 3613,
+  "props": 0,
+  "tgg": "treasure_chest",
+  "types": 67108864
+ },
+ "Treasure Hunter": {
+  "id": 2867,
+  "ident": 2867,
+  "props": 65536,
+  "tgg": "treasure_hunter",
+  "types": 260
+ },
+ "Treasure Map": {
+  "id": 1041,
+  "ident": 1041,
+  "props": 0,
+  "tgg": "treasure_map",
+  "types": 4
+ },
+ "Treasure Trove": {
+  "id": 2843,
+  "ident": 2843,
+  "props": 0,
+  "tgg": "treasure_trove",
+  "types": 2
+ },
+ "Treasurer": {
+  "artifacts": [
+   "Key"
+  ],
+  "id": 3607,
+  "ident": 3607,
+  "props": 0,
+  "tgg": "treasurer",
+  "types": 4
+ },
+ "Treasury": {
+  "id": 1048,
+  "ident": 1048,
+  "props": 0,
+  "tgg": "treasury",
+  "types": 4
+ },
+ "Tribute": {
+  "id": 799,
+  "ident": 799,
+  "props": 0,
+  "tgg": "tribute",
+  "types": 4
+ },
+ "Trickster": {
+  "id": 4388,
+  "ident": 4388,
+  "props": 0,
+  "tgg": "trickster",
+  "types": 36
+ },
+ "Triumph": {
+  "id": 3101,
+  "ident": 3101,
+  "props": 0,
+  "tgg": "triumph",
+  "types": 1024
+ },
+ "Triumphal Arch": {
+  "id": 3140,
+  "ident": 3140,
+  "props": 0,
+  "tgg": "triumphal_arch",
+  "types": 536870912
+ },
+ "Trusty Steed": {
+  "id": 1810,
+  "ident": 1810,
+  "props": 0,
+  "tgg": "trusty_steed",
+  "types": 2052
+ },
+ "Tunnel": {
+  "id": 2055,
+  "ident": 2055,
+  "props": 0,
+  "tgg": "tunnel",
+  "types": 72,
+  "vp": 2
+ },
+ "Twice Miserable": {
+  "id": 3406,
+  "ident": 3406,
+  "props": 0,
+  "tgg": "twice_miserable",
+  "types": 1073741824
+ },
+ "Underling": {
+  "id": 4101,
+  "ident": 4101,
+  "props": 0,
+  "tgg": "underling",
+  "types": 2147483652
+ },
+ "University": {
+  "id": 1286,
+  "ident": 1286,
+  "props": 0,
+  "tgg": "university",
+  "types": 4
+ },
+ "Upgrade": {
+  "id": 791,
+  "ident": 791,
+  "props": 0,
+  "tgg": "upgrade",
+  "types": 4
+ },
+ "Urchin": {
+  "id": 2313,
+  "ident": 2313,
+  "props": 0,
+  "tgg": "urchin",
+  "types": 36
+ },
+ "Vagrant": {
+  "id": 2307,
+  "ident": 2307,
+  "props": 0,
+  "tgg": "vagrant",
+  "types": 4
+ },
+ "Vampire": {
+  "id": 3358,
+  "ident": 3358,
+  "props": 0,
+  "tgg": "vampire",
+  "types": 1310752
+ },
+ "Vassal": {
+  "id": 517,
+  "ident": 517,
+  "props": 0,
+  "tgg": "vassal",
+  "types": 4
+ },
+ "Vault": {
+  "id": 1553,
+  "ident": 1553,
+  "props": 0,
+  "tgg": "vault",
+  "types": 4
+ },
+ "Venture": {
+  "id": 1554,
+  "ident": 1554,
+  "props": 0,
+  "tgg": "venture",
+  "types": 2
+ },
+ "Villa": {
+  "id": 3092,
+  "ident": 3092,
+  "props": 0,
+  "tgg": "villa",
+  "types": 4
+ },
+ "Village": {
+  "id": 518,
+  "ident": 518,
+  "props": 0,
+  "tgg": "village",
+  "types": 4
+ },
+ "Village Green": {
+  "id": 3854,
+  "ident": 3854,
+  "props": 0,
+  "tgg": "village_green",
+  "types": 196
+ },
+ "Villain": {
+  "id": 3608,
+  "ident": 3608,
+  "props": 0,
+  "tgg": "villain",
+  "types": 36
+ },
+ "Vineyard": {
+  "id": 1282,
+  "ident": 1282,
+  "props": 0,
+  "tgg": "vineyard",
+  "types": 8
+ },
+ "Voyage": {
+  "id": 4138,
+  "ident": 4136,
+  "props": 65544,
+  "tgg": "voyage",
+  "types": 132
+ },
+ "Wall": {
+  "id": 3141,
+  "ident": 3141,
+  "props": 0,
+  "tgg": "wall",
+  "types": 536870912
+ },
+ "Walled Village": {
+  "id": 4871,
+  "ident": 4871,
+  "props": 0,
+  "tgg": "walled_village",
+  "types": 4
+ },
+ "Wandering Minstrel": {
+  "id": 2323,
+  "ident": 2323,
+  "props": 0,
+  "tgg": "wandering_minstrel",
+  "types": 4
+ },
+ "War": {
+  "id": 3401,
+  "ident": 3401,
+  "props": 0,
+  "tgg": "war",
+  "types": 33554432
+ },
+ "War Chest": {
+  "id": 1571,
+  "ident": 1571,
+  "props": 0,
+  "tgg": "war_chest",
+  "types": 2
+ },
+ "Warehouse": {
+  "id": 1033,
+  "ident": 1033,
+  "props": 0,
+  "tgg": "warehouse",
+  "types": 4
+ },
+ "Warlord": {
+  "id": 4129,
+  "ident": 4126,
+  "props": 65538,
+  "tgg": "warlord",
+  "types": 164
+ },
+ "Warrior": {
+  "id": 2869,
+  "ident": 2869,
+  "props": 65536,
+  "tgg": "warrior",
+  "types": 292
+ },
+ "Watchtower": {
+  "id": 1540,
+  "ident": 1540,
+  "props": 0,
+  "tgg": "watchtower",
+  "types": 68
+ },
+ "Way of the Butterfly": {
+  "id": 3890,
+  "ident": 3890,
+  "props": 0,
+  "tgg": "way_of_the_butterfly",
+  "types": 268435456
+ },
+ "Way of the Camel": {
+  "id": 3891,
+  "ident": 3891,
+  "props": 0,
+  "tgg": "way_of_the_camel",
+  "types": 268435456
+ },
+ "Way of the Chameleon": {
+  "id": 3892,
+  "ident": 3892,
+  "props": 0,
+  "tgg": "way_of_the_chameleon",
+  "types": 268435456
+ },
+ "Way of the Frog": {
+  "id": 3893,
+  "ident": 3893,
+  "props": 0,
+  "tgg": "way_of_the_frog",
+  "types": 268435456
+ },
+ "Way of the Goat": {
+  "id": 3894,
+  "ident": 3894,
+  "props": 0,
+  "tgg": "way_of_the_goat",
+  "types": 268435456
+ },
+ "Way of the Horse": {
+  "id": 3895,
+  "ident": 3895,
+  "props": 0,
+  "tgg": "way_of_the_horse",
+  "types": 268435456
+ },
+ "Way of the Mole": {
+  "id": 3896,
+  "ident": 3896,
+  "props": 0,
+  "tgg": "way_of_the_mole",
+  "types": 268435456
+ },
+ "Way of the Monkey": {
+  "id": 3897,
+  "ident": 3897,
+  "props": 0,
+  "tgg": "way_of_the_monkey",
+  "types": 268435456
+ },
+ "Way of the Mouse": {
+  "id": 3898,
+  "ident": 3898,
+  "props": 0,
+  "tgg": "way_of_the_mouse",
+  "types": 268435456
+ },
+ "Way of the Mule": {
+  "id": 3899,
+  "ident": 3899,
+  "props": 0,
+  "tgg": "way_of_the_mule",
+  "types": 268435456
+ },
+ "Way of the Otter": {
+  "id": 3900,
+  "ident": 3900,
+  "props": 0,
+  "tgg": "way_of_the_otter",
+  "types": 268435456
+ },
+ "Way of the Owl": {
+  "id": 3901,
+  "ident": 3901,
+  "props": 0,
+  "tgg": "way_of_the_owl",
+  "types": 268435456
+ },
+ "Way of the Ox": {
+  "id": 3902,
+  "ident": 3902,
+  "props": 0,
+  "tgg": "way_of_the_ox",
+  "types": 268435456
+ },
+ "Way of the Pig": {
+  "id": 3903,
+  "ident": 3903,
+  "props": 0,
+  "tgg": "way_of_the_pig",
+  "types": 268435456
+ },
+ "Way of the Rat": {
+  "id": 3904,
+  "ident": 3904,
+  "props": 0,
+  "tgg": "way_of_the_rat",
+  "types": 268435456
+ },
+ "Way of the Seal": {
+  "id": 3905,
+  "ident": 3905,
+  "props": 0,
+  "tgg": "way_of_the_seal",
+  "types": 268435456
+ },
+ "Way of the Sheep": {
+  "id": 3906,
+  "ident": 3906,
+  "props": 0,
+  "tgg": "way_of_the_sheep",
+  "types": 268435456
+ },
+ "Way of the Squirrel": {
+  "id": 3907,
+  "ident": 3907,
+  "props": 0,
+  "tgg": "way_of_the_squirrel",
+  "types": 268435456
+ },
+ "Way of the Turtle": {
+  "id": 3908,
+  "ident": 3908,
+  "props": 0,
+  "tgg": "way_of_the_turtle",
+  "types": 268435456
+ },
+ "Way of the Worm": {
+  "id": 3909,
+  "ident": 3909,
+  "props": 0,
+  "tgg": "way_of_the_worm",
+  "types": 268435456
+ },
+ "Wayfarer": {
+  "id": 3868,
+  "ident": 3868,
+  "props": 0,
+  "tgg": "wayfarer",
+  "types": 4
+ },
+ "Wealthy Village": {
+  "id": 4389,
+  "ident": 4389,
+  "props": 0,
+  "tgg": "wealthy_village",
+  "types": 4
+ },
+ "Weaver": {
+  "id": 2077,
+  "ident": 2077,
+  "props": 0,
+  "tgg": "weaver",
+  "types": 68
+ },
+ "Wedding": {
+  "id": 3110,
+  "ident": 3110,
+  "props": 0,
+  "tgg": "wedding",
+  "types": 1024
+ },
+ "Werewolf": {
+  "id": 3359,
+  "ident": 3359,
+  "props": 0,
+  "tgg": "werewolf",
+  "types": 1310756
+ },
+ "Wharf": {
+  "id": 1049,
+  "ident": 1049,
+  "props": 0,
+  "tgg": "wharf",
+  "types": 132
+ },
+ "Wheelwright": {
+  "id": 2081,
+  "ident": 2081,
+  "props": 0,
+  "tgg": "wheelwright",
+  "types": 4
+ },
+ "Wild Hunt": {
+  "id": 3100,
+  "ident": 3100,
+  "props": 0,
+  "tgg": "wild_hunt",
+  "types": 131076
+ },
+ "Will-o'-Wisp": {
+  "id": 3368,
+  "ident": 3368,
+  "props": 65536,
+  "tgg": "will_o_wisp",
+  "types": 4194308
+ },
+ "Windfall": {
+  "id": 3111,
+  "ident": 3111,
+  "props": 0,
+  "tgg": "windfall",
+  "types": 1024
+ },
+ "Wine Merchant": {
+  "id": 2844,
+  "ident": 2844,
+  "props": 0,
+  "tgg": "wine_merchant",
+  "types": 516
+ },
+ "Wish": {
+  "id": 3369,
+  "ident": 3369,
+  "props": 65536,
+  "tgg": "wish",
+  "types": 4
+ },
+ "Wishing Well": {
+  "id": 775,
+  "ident": 775,
+  "props": 0,
+  "tgg": "wishing_well",
+  "types": 4
+ },
+ "Witch": {
+  "id": 536,
+  "ident": 536,
+  "props": 0,
+  "tgg": "witch",
+  "types": 36
+ },
+ "Witch's Hut": {
+  "id": 2082,
+  "ident": 2082,
+  "props": 0,
+  "tgg": "witchs_hut",
+  "types": 36
+ },
+ "Wizards": {
+  "id": 4146,
+  "ident": 4146,
+  "props": 32,
+  "tgg": "wizards",
+  "types": 2147483652
+ },
+ "Wolf Den": {
+  "id": 3142,
+  "ident": 3142,
+  "props": 0,
+  "tgg": "wolf_den",
+  "types": 536870912
+ },
+ "Woodcutter": {
+  "id": 539,
+  "ident": 539,
+  "props": 0,
+  "tgg": "woodcutter",
+  "types": 4
+ },
+ "Woodworkers' Guild": {
+  "id": 4173,
+  "ident": 4173,
+  "props": 64,
+  "tgg": "woodworkers_guild",
+  "types": 0
+ },
+ "Worker's Village": {
+  "id": 1545,
+  "ident": 1545,
+  "props": 0,
+  "tgg": "workers_village",
+  "types": 4
+ },
+ "Workshop": {
+  "id": 519,
+  "ident": 519,
+  "props": 0,
+  "tgg": "workshop",
+  "types": 4
+ },
+ "Young Witch": {
+  "id": 1799,
+  "ident": 1799,
+  "props": 0,
+  "tgg": "young_witch",
+  "types": 36
+ },
+ "Zombie Apprentice": {
+  "id": 3372,
+  "ident": 3372,
+  "props": 65536,
+  "tgg": "zombie_apprentice",
+  "types": 8388612
+ },
+ "Zombie Mason": {
+  "id": 3373,
+  "ident": 3373,
+  "props": 65536,
+  "tgg": "zombie_mason",
+  "types": 8388612
+ },
+ "Zombie Spy": {
+  "id": 3374,
+  "ident": 3374,
+  "props": 65536,
+  "tgg": "zombie_spy",
+  "types": 8388612
+ }
+}
