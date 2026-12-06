@@ -1,14 +1,12 @@
-//! Worlds a seat can't tell from the saved game: within each of the seat's knowledge
-//! groups (cards it can't tell apart) the identities are permuted among those cards,
-//! groups of one family pooled, in the game and the knowledge alike, and the game's
-//! random generator is reseeded so that draws inside the search are fresh.
+//! Worlds a seat can't tell from the live game: either a saved Arena [`Table`] permuted
+//! within the seat's knowledge pools via [`Table::determinize`], or a reusable
+//! [`Determinizer`] constructed once from a seat's [`AgentView`].
 
 use anyhow::{Context, Result, anyhow, bail};
-use dominion_agent::{AgentView, Table};
+use dominion_agent::{Determinizer, Table};
+use dominion_engine::PlayerId;
 use rand::Rng;
-use rand::seq::SliceRandom;
-use serde_json::{Value, json};
-use std::collections::BTreeMap;
+use serde_json::Value;
 use std::path::PathBuf;
 use std::process::Command;
 use std::time::Duration;
@@ -55,7 +53,7 @@ impl StateDir {
 
     /// Like [`StateDir::table`], returning `Ok(None)` immediately when this decision or
     /// game cannot be backed by a saved Arena table (e.g. a dominion.games official seat).
-    pub fn try_table(&self, game: &str, decision: &str) -> Result<Option<Value>> {
+    pub fn try_table(&self, game: &str, decision: &str) -> Result<Option<Table>> {
         let Some(seq_str) = decision.strip_prefix('d') else {
             return Ok(None);
         };
@@ -70,8 +68,8 @@ impl StateDir {
         self.table(game, decision).map(Some)
     }
 
-    /// The saved table once it holds decision `d<seq>`, without its recording.
-    pub fn table(&self, game: &str, decision: &str) -> Result<Value> {
+    /// The saved [`Table`] once it holds decision `d<seq>`, without its recording.
+    pub fn table(&self, game: &str, decision: &str) -> Result<Table> {
         let seq: u64 = decision.trim_start_matches('d').parse()?;
         for attempt in 0..20u64 {
             let mut saved: Value = serde_json::from_slice(&self.read(game)?)?;
@@ -91,7 +89,7 @@ impl StateDir {
                     .ok_or_else(|| anyhow!("the table has no game"))?;
                 game.insert("journal".into(), Value::Null);
                 game.insert("chance".into(), Value::Null);
-                return Ok(table);
+                return Ok(serde_json::from_value(table)?);
             }
             std::thread::sleep(Duration::from_millis(100 * (attempt + 1)));
         }
@@ -99,72 +97,19 @@ impl StateDir {
     }
 }
 
-pub fn sample(table: &Value, seat: usize, rng: &mut impl Rng) -> Result<Table> {
-    let mut table = table.clone();
-    let groups = table["knowledge"]["minds"][seat]["groups"]
-        .as_array()
-        .ok_or_else(|| anyhow!("no knowledge for the seat"))?
-        .clone();
-    let mut pools: BTreeMap<String, Vec<usize>> = BTreeMap::new();
-    for (i, group) in groups.iter().enumerate() {
-        let cards: Vec<usize> = group["cards"]
-            .as_array()
-            .map(|a| {
-                a.iter()
-                    .filter_map(Value::as_u64)
-                    .map(|c| c as usize)
-                    .collect()
-            })
-            .unwrap_or_default();
-        if cards.len() < 2 && group["family"].is_null() {
-            continue;
-        }
-        let key = match &group["family"] {
-            Value::Null => format!("g{i}"),
-            f => format!("f{f}"),
-        };
-        pools.entry(key).or_default().extend(cards);
-    }
-    let cards = table["game"]["cards"]
-        .as_array()
-        .ok_or_else(|| anyhow!("no cards"))?
-        .clone();
-    let mut is = table["knowledge"]["is"]
-        .as_array()
-        .ok_or_else(|| anyhow!("no identities"))?
-        .clone();
-    let mut game_cards = cards.clone();
-    for ids in pools.values() {
-        let mut identities: Vec<Value> = ids.iter().map(|&c| cards[c].clone()).collect();
-        identities.shuffle(rng);
-        for (&c, identity) in ids.iter().zip(identities) {
-            if c < is.len() {
-                is[c] = identity.clone();
-            }
-            game_cards[c] = identity;
-        }
-    }
-    table["game"]["cards"] = Value::Array(game_cards);
-    table["knowledge"]["is"] = Value::Array(is);
-    let seed: Vec<u8> = (0..32).map(|_| rng.random()).collect();
-    table["game"]["rng"] = json!({"seed": seed, "stream": 0, "word_pos": 0});
-    Ok(serde_json::from_value(table)?)
-}
-
 /// How the search obtains determinized worlds for its simulations.
 pub enum WorldSource {
-    /// Exact saved Arena table JSON, permuted within the seat's knowledge groups.
-    Saved(Value),
-    /// Reconstructed directly from a seat's [`AgentView`] (e.g. dominion.games or Arena
-    /// without `--state-dir`).
-    View(Box<AgentView>),
+    /// Exact saved Arena table, permuted within the seat's knowledge pools.
+    Saved(Box<Table>),
+    /// Reusable determinizer prepared once from a seat's [`dominion_agent::AgentView`].
+    View(Box<Determinizer>),
 }
 
 impl WorldSource {
     pub fn sample(&self, seat: usize, rng: &mut impl Rng) -> Result<Table> {
         match self {
-            WorldSource::Saved(table) => sample(table, seat, rng),
-            WorldSource::View(view) => Table::from_view(view, rng).map_err(|e| anyhow!("{e}")),
+            WorldSource::Saved(table) => Ok(table.determinize(PlayerId(seat as u8), rng)),
+            WorldSource::View(det) => det.sample(rng).map_err(|e| anyhow!("{e}")),
         }
     }
 }

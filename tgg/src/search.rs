@@ -18,7 +18,7 @@ use crate::policy::{Expansion, Policy};
 use crate::tables::Tables;
 use crate::world::{StateDir, WorldSource};
 use anyhow::{Result, anyhow, bail};
-use dominion_agent::{AgentDecision, AgentView, Answer, FromViewError, Table};
+use dominion_agent::{AgentView, Answer, Determinizer, FromViewError, Table, map_answer_to_view};
 use dominion_engine::PlayerId;
 use rand::SeedableRng;
 use rand::rngs::StdRng;
@@ -717,19 +717,15 @@ impl Search {
         let seat = view.seat.ok_or_else(|| anyhow!("no seat"))? as usize;
         let searcher = PlayerId(seat as u8);
         let started_at = Instant::now();
-        let saved_json = match self.state.as_ref() {
+        let saved = match self.state.as_ref() {
             Some(state) => state.try_table(game, &decision.id)?,
             None => None,
         };
-        let (real, source, from_view) = match saved_json {
-            Some(json) => {
-                let real: Table = serde_json::from_value(json.clone())?;
-                (real, WorldSource::Saved(json), false)
-            }
+        let (real, source, from_view) = match saved {
+            Some(real) => (real.clone(), WorldSource::Saved(Box::new(real)), false),
             None => {
-                let mut rng = StdRng::from_os_rng();
-                match Table::from_view(view, &mut rng) {
-                    Ok(real) => (real, WorldSource::View(Box::new(view.clone())), true),
+                let det = match Determinizer::from_view(view) {
+                    Ok(det) => det,
                     Err(FromViewError::NotTurnDecision) => {
                         policy.count_pub("search skipped (non-turn)");
                         return Ok(None);
@@ -742,7 +738,10 @@ impl Search {
                         return Ok(None);
                     }
                     Err(e) => return Err(anyhow!("{e}")),
-                }
+                };
+                let mut rng = StdRng::from_os_rng();
+                let real = det.sample(&mut rng).map_err(|e| anyhow!("{e}"))?;
+                (real, WorldSource::View(Box::new(det)), true)
             }
         };
         if real.deciding() != Some(searcher) {
@@ -944,54 +943,6 @@ impl Search {
     }
 }
 
-/// Maps option indices chosen in the reconstructed engine decision back to the caller's
-/// `AgentView` decision (whose indices and grouping may differ on dominion.games).
-fn map_answer_to_view(
-    engine_decision: &AgentDecision,
-    view_decision: &AgentDecision,
-    indices: &[u32],
-) -> Option<Vec<u32>> {
-    let mut out = Vec::with_capacity(indices.len());
-    for &idx in indices {
-        let eo = engine_decision.options.iter().find(|o| o.index == idx)?;
-        let vo = match eo.action.as_str() {
-            "play" => view_decision
-                .options
-                .iter()
-                .find(|o| o.action == "play" && o.card == eo.card && o.zone == eo.zone)
-                .or_else(|| {
-                    view_decision
-                        .options
-                        .iter()
-                        .find(|o| o.action == "play" && o.card == eo.card)
-                }),
-            "buy" | "buy-landscape" => view_decision.options.iter().find(|o| {
-                matches!(o.action.as_str(), "buy" | "buy-landscape") && o.card == eo.card
-            }),
-            "end-phase" => view_decision
-                .options
-                .iter()
-                .find(|o| o.action == "end-phase" && o.label != "Force end turn")
-                .or_else(|| {
-                    view_decision
-                        .options
-                        .iter()
-                        .find(|o| o.action == "end-phase")
-                })
-                .or_else(|| view_decision.options.iter().find(|o| o.action == "decline")),
-            "spend-coffers" | "spend-villager" | "pay-debt" => {
-                view_decision.options.iter().find(|o| o.action == eo.action)
-            }
-            _ => view_decision
-                .options
-                .iter()
-                .find(|o| o.action == eo.action && o.card == eo.card && o.label == eo.label),
-        }?;
-        out.push(vo.index);
-    }
-    Some(out)
-}
-
 /// `MCTS_ExtractBest` (`FUN_0044ea34`): among the most visited answers (of the proven
 /// ones, if any), the best for the seat.
 fn extract_best(node: &Node, allowed: &[(usize, Vec<u32>)], seat: usize) -> usize {
@@ -1170,7 +1121,7 @@ mod tests {
 
     #[test]
     fn maps_reconstructed_turn_answer_to_official_multi_group_view() {
-        use dominion_agent::{AgentOption, DecisionGroup};
+        use dominion_agent::{AgentDecision, AgentOption, DecisionGroup};
         let opt = |index, group, action: &str, label: &str, card: Option<&str>| AgentOption {
             index,
             group,
@@ -1195,6 +1146,7 @@ mod tests {
             min: Some(1),
             max: Some(1),
             groups: vec![],
+            alternatives: vec![],
             options: vec![
                 opt(0, 0, "buy", "Buy Silver", Some("Silver")),
                 opt(1, 0, "buy", "Buy Copper", Some("Copper")),
@@ -1208,7 +1160,7 @@ mod tests {
             kind: "choose".into(),
             purpose: "either".into(),
             source: None,
-            phase: None,
+            phase: Some("buy".into()),
             ordered: false,
             name_any: false,
             min: None,
@@ -1229,6 +1181,7 @@ mod tests {
                     max: 1,
                 },
             ],
+            alternatives: vec![vec![0], vec![1]],
             options: vec![
                 opt(0, 0, "buy", "Buy Copper", Some("Copper")),
                 opt(1, 0, "buy", "Buy Silver", Some("Silver")),
