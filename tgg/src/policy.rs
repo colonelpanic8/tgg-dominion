@@ -335,8 +335,29 @@ impl<'t> Policy<'t> {
 
     /// The bridge's answer without search.
     pub fn answer(&mut self, view: &AgentView, scorer: &mut dyn Scorer) -> Vec<u32> {
+        let d = view.decision.as_ref().expect("a decision");
+        if let Some(phase) = infer_turn_phase(view) {
+            let all: Vec<&AgentOption> = d.options.iter().collect();
+            return match self.turn_phase(view, &all, phase, scorer) {
+                Ok(decided) => decided.answer(),
+                Err(e) => {
+                    self.count("fallback answers");
+                    if self.verbose {
+                        eprintln!("fallback for {}: {e:#}", d.prompt);
+                    }
+                    safe_answer(&all, 1, 1)
+                }
+            };
+        }
+        let groups = Self::groups(view);
+        // Official dominion.games Complex(OR) decisions offer mutually exclusive
+        // alternatives across groups; answering more than one group is rejected.
+        if groups.len() > 1 && d.prompt.contains("Answer from one alternative only:") {
+            let (options, min, max, kind) = &groups[0];
+            return self.group(view, options, *min, *max, kind, scorer).answer();
+        }
         let mut out = Vec::new();
-        for (options, min, max, kind) in Self::groups(view) {
+        for (options, min, max, kind) in groups {
             out.extend(self.group(view, &options, min, max, &kind, scorer).answer());
         }
         out
@@ -689,6 +710,21 @@ impl<'t> Policy<'t> {
         scorer: &mut dyn Scorer,
     ) -> Result<Decided> {
         let d = view.decision.as_ref().unwrap();
+        let phase = d
+            .phase
+            .as_deref()
+            .or(view.turn.phase.as_deref())
+            .unwrap_or("");
+        self.turn_phase(view, options, phase, scorer)
+    }
+
+    fn turn_phase(
+        &mut self,
+        view: &AgentView,
+        options: &[&AgentOption],
+        phase: &str,
+        scorer: &mut dyn Scorer,
+    ) -> Result<Decided> {
         let turn = &view.turn;
         let of = |a: &str| {
             options
@@ -697,7 +733,6 @@ impl<'t> Policy<'t> {
                 .filter(|o| o.action == a)
                 .collect::<Vec<_>>()
         };
-        let phase = d.phase.as_deref();
         let coins = turn.coins.unwrap_or(0);
         if let Some(o) = of("pay-debt").first()
             && coins > 0
@@ -705,7 +740,7 @@ impl<'t> Policy<'t> {
             self.count("debt payments");
             return Ok(Decided::Rule(vec![o.index]));
         }
-        if phase == Some("buy") {
+        if phase == "buy" {
             if let Some(o) = of("play").first() {
                 self.count("treasure plays");
                 return Ok(Decided::Rule(vec![o.index]));
@@ -722,7 +757,7 @@ impl<'t> Policy<'t> {
                 }
             }
         }
-        if phase == Some("action")
+        if phase == "action"
             && of("play").is_empty()
             && hand_actions(self.tables, view) > 0
             && let Some(o) = of("spend-villager").first()
@@ -730,20 +765,22 @@ impl<'t> Policy<'t> {
             self.count("villagers spent");
             return Ok(Decided::Rule(vec![o.index]));
         }
+        let has_normal_end = options
+            .iter()
+            .any(|o| o.action == "end-phase" && o.label != "Force end turn");
         let moves: Vec<&AgentOption> = options
             .iter()
             .copied()
-            .filter(|o| {
-                matches!(
-                    o.action.as_str(),
-                    "play" | "buy" | "buy-landscape" | "end-phase"
-                )
+            .filter(|o| match o.action.as_str() {
+                "play" | "buy" | "buy-landscape" => true,
+                "end-phase" => !has_normal_end || o.label != "Force end turn",
+                _ => false,
             })
             .collect();
         if moves.is_empty() {
             bail!("no move the model scores");
         }
-        let supply = phase == Some("buy");
+        let supply = phase == "buy";
         let choices = (0..moves.len()).map(|i| vec![i]).collect();
         let (hint, zone) = if supply {
             (BUY, "pile")
@@ -863,4 +900,83 @@ impl Policy<'_> {
     pub fn count_pub(&mut self, key: &str) {
         self.count(key);
     }
+}
+
+/// Infers `"action"`, `"buy"`, or `"night"` when `view.decision` is a phase-level turn
+/// decision (from either Arena or dominion.games).
+pub fn infer_turn_phase(view: &AgentView) -> Option<&'static str> {
+    let d = view.decision.as_ref()?;
+    if d.kind == "turn" {
+        return match d.phase.as_deref().or(view.turn.phase.as_deref()) {
+            Some("action") => Some("action"),
+            Some("buy") => Some("buy"),
+            Some("night") => Some("night"),
+            _ => None,
+        };
+    }
+    if d.source.is_some() || d.ordered || d.name_any {
+        return None;
+    }
+    if d.options.iter().any(|o| {
+        matches!(
+            o.action.as_str(),
+            "trigger" | "mode" | "number" | "name" | "yes" | "pile"
+        )
+    }) {
+        return None;
+    }
+    let has_buy = d.options.iter().any(|o| o.action == "buy");
+    let has_autoplay = d.options.iter().any(|o| o.label == "Autoplay Treasures");
+    let has_villager = d.options.iter().any(|o| o.action == "spend-villager");
+    let end_labels: Vec<&str> = d
+        .options
+        .iter()
+        .filter(|o| o.action == "end-phase")
+        .map(|o| o.label.as_str())
+        .collect();
+    if d.purpose == "turn"
+        || has_buy
+        || has_autoplay
+        || end_labels
+            .iter()
+            .any(|l| matches!(*l, "End Buys" | "No Treasures"))
+    {
+        return Some("buy");
+    }
+    if has_villager || end_labels.contains(&"End Actions") {
+        return Some("action");
+    }
+    if !end_labels.is_empty() {
+        let play_cards: Vec<dominion_engine::Card> = d
+            .options
+            .iter()
+            .filter(|o| o.action == "play")
+            .filter_map(|o| o.card.as_deref())
+            .filter_map(dominion_engine::Card::from_name)
+            .collect();
+        if play_cards
+            .iter()
+            .any(|c| c.is(dominion_engine::Types::NIGHT))
+        {
+            return Some("night");
+        }
+        if play_cards.iter().any(|c| {
+            c.is(dominion_engine::Types::ACTION) && !c.is(dominion_engine::Types::TREASURE)
+        }) {
+            return Some("action");
+        }
+        if play_cards
+            .iter()
+            .any(|c| c.is(dominion_engine::Types::TREASURE))
+        {
+            return Some("buy");
+        }
+        if play_cards
+            .iter()
+            .any(|c| c.is(dominion_engine::Types::ACTION))
+        {
+            return Some("action");
+        }
+    }
+    None
 }

@@ -40,15 +40,16 @@ struct BotArgs {
     work: Option<PathBuf>,
     #[arg(long, global = true)]
     verbose: bool,
-    /// TGG's search target per decision, in network evaluations (Hard: 800; needs
-    /// --state-dir); 0: policy only
+    /// TGG's search target per decision, in network evaluations (Hard: 800; without
+    /// --state-dir, or when no saved game exists, reconstructs worlds from the view);
+    /// 0: policy only
     #[arg(long, global = true, default_value_t = 0)]
     search_iterations: u32,
     /// Threads sharing the search tree, one network process each (1 searches exactly as
     /// TGG does; more add a virtual loss to paths in flight)
     #[arg(long, global = true, default_value_t = 8)]
     search_threads: usize,
-    /// The Arena server's state directory, or host:/path to read it over ssh
+    /// Optional Arena server state directory, or host:/path to read it over ssh
     #[arg(long, global = true)]
     state_dir: Option<String>,
 }
@@ -124,19 +125,19 @@ impl Bot {
     fn new(args: &BotArgs) -> Result<Bot> {
         let tables: &'static Tables = Box::leak(Box::new(Tables::load()?));
         let native = Native::new(args.work.clone());
-        let search = match (args.search_iterations, &args.state_dir) {
-            (0, _) => None,
-            (_, None) => bail!("--search-iterations needs --state-dir"),
-            (n, Some(dir)) => Some(Search::new(
+        let search = if args.search_iterations == 0 {
+            None
+        } else {
+            Some(Search::new(
                 native.clone(),
-                StateDir::parse(dir),
+                args.state_dir.as_deref().map(StateDir::parse),
                 search::Config {
-                    iterations: n,
+                    iterations: args.search_iterations,
                     ..search::HARD
                 },
                 args.search_threads,
                 args.verbose,
-            )),
+            ))
         };
         Ok(Bot {
             tables,

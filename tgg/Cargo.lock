@@ -289,6 +289,7 @@ dependencies = [
  "ciborium",
  "dominion-engine",
  "dominion-protocol",
+ "rand",
  "serde",
  "serde_json",
  "sha2",

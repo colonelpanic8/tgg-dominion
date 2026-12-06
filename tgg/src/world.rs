@@ -4,7 +4,7 @@
 //! random generator is reseeded so that draws inside the search are fresh.
 
 use anyhow::{Context, Result, anyhow, bail};
-use dominion_agent::Table;
+use dominion_agent::{AgentView, Table};
 use rand::Rng;
 use rand::seq::SliceRandom;
 use serde_json::{Value, json};
@@ -51,6 +51,23 @@ impl StateDir {
                 Ok(out.stdout)
             }
         }
+    }
+
+    /// Like [`StateDir::table`], returning `Ok(None)` immediately when this decision or
+    /// game cannot be backed by a saved Arena table (e.g. a dominion.games official seat).
+    pub fn try_table(&self, game: &str, decision: &str) -> Result<Option<Value>> {
+        let Some(seq_str) = decision.strip_prefix('d') else {
+            return Ok(None);
+        };
+        if seq_str.parse::<u64>().is_err() {
+            return Ok(None);
+        }
+        if let StateDir::Local(dir) = self
+            && !dir.join(format!("{game}.json")).exists()
+        {
+            return Ok(None);
+        }
+        self.table(game, decision).map(Some)
     }
 
     /// The saved table once it holds decision `d<seq>`, without its recording.
@@ -132,4 +149,22 @@ pub fn sample(table: &Value, seat: usize, rng: &mut impl Rng) -> Result<Table> {
     let seed: Vec<u8> = (0..32).map(|_| rng.random()).collect();
     table["game"]["rng"] = json!({"seed": seed, "stream": 0, "word_pos": 0});
     Ok(serde_json::from_value(table)?)
+}
+
+/// How the search obtains determinized worlds for its simulations.
+pub enum WorldSource {
+    /// Exact saved Arena table JSON, permuted within the seat's knowledge groups.
+    Saved(Value),
+    /// Reconstructed directly from a seat's [`AgentView`] (e.g. dominion.games or Arena
+    /// without `--state-dir`).
+    View(Box<AgentView>),
+}
+
+impl WorldSource {
+    pub fn sample(&self, seat: usize, rng: &mut impl Rng) -> Result<Table> {
+        match self {
+            WorldSource::Saved(table) => sample(table, seat, rng),
+            WorldSource::View(view) => Table::from_view(view, rng).map_err(|e| anyhow!("{e}")),
+        }
+    }
 }
