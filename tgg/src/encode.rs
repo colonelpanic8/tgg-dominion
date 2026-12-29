@@ -6,9 +6,10 @@ use anyhow::{Result, bail};
 use dominion_agent::{AgentOption, AgentView, PileView, PlayerView};
 use std::collections::{BTreeMap, HashMap};
 
-const CARD_BYTES: usize = 104;
-const PLAYER_OFFSET: usize = 0x14518;
-const PLAYER_BYTES: usize = 68;
+pub const CARD_BYTES: usize = 104;
+pub const PLAYER_OFFSET: usize = 0x14518;
+pub const PLAYER_BYTES: usize = 68;
+pub const ROWS_OFFSET: usize = 0x18;
 pub const ACTION: u32 = 4;
 pub const TREASURE: u32 = 2;
 
@@ -209,11 +210,11 @@ impl<'t> Position<'t> {
     }
 
     fn short(&mut self, row: usize, offset: usize, value: i32) {
-        self.put_short(0x18 + row * CARD_BYTES + offset, value);
+        self.put_short(ROWS_OFFSET + row * CARD_BYTES + offset, value);
     }
 
     fn byte(&mut self, row: usize, offset: usize, value: u8) {
-        self.data[0x18 + row * CARD_BYTES + offset] = value;
+        self.data[ROWS_OFFSET + row * CARD_BYTES + offset] = value;
     }
 
     fn set_owner(&mut self, row: usize, owner: u8) {
@@ -251,7 +252,7 @@ impl<'t> Position<'t> {
             Some(i) => i.ident,
             None => info.ident,
         };
-        let offset = 0x18 + row * CARD_BYTES;
+        let offset = ROWS_OFFSET + row * CARD_BYTES;
         for (i, v) in [info.id, ident, info.types, info.props, zone]
             .iter()
             .enumerate()

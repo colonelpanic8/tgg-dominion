@@ -1,13 +1,15 @@
-//! TGG's own network, run by its original ARM code (`probe/oracle`) under qemu-arm in a
-//! bubblewrap sandbox with no network. One process per caller; requests are serial.
+//! The app's own files, and its library as a reference for [`crate::net`]: the original
+//! ARM code (`probe/oracle`) under qemu-arm in a bubblewrap sandbox with no network. One
+//! process per caller; requests are serial. `check` and `--emulated` use it.
 
+use crate::net::{Brain, Network};
 use crate::tables::Tables;
 use anyhow::{Context, Result, anyhow, bail};
 use sha2::{Digest, Sha256};
 use std::io::{Read, Write};
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 
 pub const STATE_BYTES: usize = 83_632;
 const LIBRARY_SHA256: &str = "e9d6307a43afea655c788fe6ddd6512960e692cb2697f402d77a27d543ba7f83";
@@ -23,8 +25,8 @@ pub struct Selection {
 }
 
 /// Where the native pieces are. `work` holds the app's own files, which are never
-/// packaged: `apk/assets/assets/xbin/res/net/dominion.net2.xbin`, `libTGGAndroid.so`
-/// and `sysimg/root/system` (`--work`, else `$TGG_DOMINION_DIR`, else
+/// packaged: `apk/assets/assets/xbin/res/net/dominion.net2.xbin` and, for the emulated
+/// library, `libTGGAndroid.so` and `sysimg/root/system` (`--work`, else `$TGG_DOMINION_DIR`, else
 /// `~/projects/tgg-dominion`). The probe and qemu come from `$TGG_ORACLE`, `$TGG_QEMU`
 /// and `$TGG_QEMU_CLOSURE` (a file of store paths) when set, as the flake's wrapper sets
 /// them, else from the work directory (`model-re/probe/oracle`, `sysimg/qemu-path`).
@@ -72,15 +74,38 @@ impl Native {
         Ok((store, paths))
     }
 
-    fn checkpoint(&self) -> Result<PathBuf> {
+    fn read_checkpoint(&self) -> Result<Vec<u8>> {
+        let source = self
+            .work
+            .join("apk/assets/assets/xbin/res/net/dominion.net2.xbin");
+        std::fs::read(&source).with_context(|| source.display().to_string())
+    }
+
+    /// The Rust network with the app's weights, loaded once.
+    pub fn network(&self) -> Result<Arc<Network>> {
+        static NETWORK: OnceLock<Arc<Network>> = OnceLock::new();
+        if let Some(n) = NETWORK.get() {
+            return Ok(n.clone());
+        }
+        let network = Arc::new(Network::parse(&self.read_checkpoint()?)?);
+        Ok(NETWORK.get_or_init(|| network).clone())
+    }
+
+    /// The Rust network, or the library's own code under qemu-arm.
+    pub fn scorer(&self, emulated: bool) -> Result<Box<dyn Scorer + Send>> {
+        Ok(if emulated {
+            Box::new(Oracle::start(self)?)
+        } else {
+            Box::new(Brain::new(self.network()?))
+        })
+    }
+
+    fn payload(&self) -> Result<PathBuf> {
         static PAYLOAD: OnceLock<PathBuf> = OnceLock::new();
         if let Some(p) = PAYLOAD.get() {
             return Ok(p.clone());
         }
-        let source = self
-            .work
-            .join("apk/assets/assets/xbin/res/net/dominion.net2.xbin");
-        let data = std::fs::read(&source).with_context(|| source.display().to_string())?;
+        let data = self.read_checkpoint()?;
         let start = u32::from_le_bytes(data[24..28].try_into()?) as usize;
         let digest = hex(&Sha256::digest(&data));
         let dir = std::env::var_os("XDG_CACHE_HOME")
@@ -129,7 +154,7 @@ impl Native {
             .arg(&library)
             .arg("/libTGGAndroid.so")
             .arg("--ro-bind")
-            .arg(self.checkpoint()?)
+            .arg(self.payload()?)
             .arg("/checkpoint");
         for p in &closure {
             cmd.args(["--ro-bind", p, p]);
