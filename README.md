@@ -53,10 +53,9 @@ to a Google Play install.
 `tgg/` (`tgg-bot`, Rust) plays Arena token seats from every set Arena implements except
 Arcana, with any landscapes, Shelters, Colonies and non-Supply piles, for two to six
 players. It reads the seat's authorized `agent-view@2`, encodes it as TGG's
-`StateInput`, and answers with legal option indices through Arena's HTTP API. A
-persistent sandboxed process (`probe/oracle` under qemu-arm, no network) loads the full
-checkpoint once and scores candidates with TGG's original `ComputeNet` and
-`ComputePolicy`.
+`StateInput`, and answers with legal option indices through Arena's HTTP API. `net.rs`
+is a port of TGG's `ComputeNet` and `ComputePolicy`: it reads the full checkpoint once and
+scores candidates in the bot's own process.
 
 The flake builds it against its `dominion-arena` input (follow your server's, so the
 saved games it reads are the same build's) and wraps it with the probe, qemu-arm and
@@ -67,11 +66,16 @@ nix build github:colonelpanic8/tgg-dominion   # result/bin/tgg-bot
 nix run github:colonelpanic8/tgg-dominion -- check --work /path/to/tgg-dominion
 ```
 
+`check` compares the port with the original library, which `probe/oracle` runs under
+qemu-arm in a sandbox with no network. `--emulated` plays with the library in place of the
+port, as the bot used to.
+
 The probe links against stand-ins for Android's libc and libdl (`probe/stubs`), so
-building needs none of the app's files. Running needs them, and they are never packaged:
-`--work` (else `$TGG_DOMINION_DIR`, else `~/projects/tgg-dominion`) is a directory with
-`apk/assets/assets/xbin/res/net/dominion.net2.xbin`, `libTGGAndroid.so` from the Android
-1.0.3315 build and `sysimg/root/system` (an Android system image's `/system`). For
+building needs none of the app's files. They are never packaged: `--work` (else
+`$TGG_DOMINION_DIR`, else `~/projects/tgg-dominion`) is a directory with
+`apk/assets/assets/xbin/res/net/dominion.net2.xbin`, which is all that playing needs, and
+for `check` and `--emulated` also `libTGGAndroid.so` from the Android 1.0.3315 build and
+`sysimg/root/system` (an Android system image's `/system`). For
 development, the crate's path dependencies expect a dominion-arena checkout beside this
 project (`../../dominion-arena` from the repository root):
 
@@ -89,8 +93,8 @@ and answers at all 3327 decisions of 16 random all-set games (`tgg-bot parity`).
 
 [`tables/cards.json`](tables/cards.json) maps every Arena card name (846 of them) to its
 TGG card ID, its pile's ID (a split or mixed pile's member is encoded with the pile's),
-type and property flags, printed VP and the Artifacts it brings. The bridge checks every
-ID against the loaded library's `DomExpGet` before playing. Arena's Loot randomizer is
+type and property flags, printed VP and the Artifacts it brings. `tgg-bot check` compares every
+ID with the library's `DomExpGet`. Arena's Loot randomizer is
 TGG's `loot_pile`. [`tables/hints.json`](tables/hints.json) is the `DomChoiceAIHint`
 each card's native script passes, by choice kind, and
 [`tables/oks.json`](tables/oks.json) the `DomOKTypeEnum` values of each card's "choose"
@@ -128,8 +132,9 @@ trashing its whole deck) and `--self-play` plays every seat. `join` plays the se
 `DOMINION_SEAT_TOKEN` (the URL may come from `DOMINION_SERVER`, as Arena's runner
 starts an external agent). `--verbose` prints the chosen moves and each search,
 `tgg-bot match URL OUTDIR --a FLAGS --b FLAGS` plays two flag sets against each other on
-fresh random games, seats alternating, and `tgg-bot check` checks the card table against
-the library's catalogue. `tgg-bot review GAME.json SEAT` replays a finished saved game and
+fresh random games, seats alternating. `tgg-bot check` checks the card table against the
+library's catalogue and the ported network against the library's over the positions of
+random games. `tgg-bot bench --seed N` times searches in random games. `tgg-bot review GAME.json SEAT` replays a finished saved game and
 prints the policy's preferences beside each answer the seat played.
 
 To offer it in Arena's lobby and agent pickers, configure it as an external agent of
@@ -235,8 +240,7 @@ difficulty 2 (`search::HARD`), read from the decompiled library:
 Where Arena differs from TGG's engine: candidates are the bridge's (fixed-rule
 decisions branched with the rule's pick at prior 0.5), and an opponent's priors come
 from the network on that opponent's view of the world, where TGG encodes its search from
-the searcher's. `--search-threads` (default 8) share the tree, each with its own
-network process, with a virtual loss on paths in flight; one thread searches exactly as
+the searcher's. `--search-threads` (default 8) share the tree, with a virtual loss on paths in flight; one thread searches exactly as
 TGG does, in order. Search runs in two-player games; with more players the policy plays.
 `DIR` may be `host:/path` to read a remote server's state over ssh.
 

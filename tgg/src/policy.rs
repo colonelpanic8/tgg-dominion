@@ -484,14 +484,7 @@ impl<'t> Policy<'t> {
     /// The network's outputs for this view.
     pub fn values(&mut self, view: &AgentView, scorer: &mut dyn Scorer) -> Result<Net> {
         let p = Position::new(self.tables, view)?;
-        let (net, _) = scorer.score(
-            &p.data,
-            view.seat.unwrap_or(0),
-            PLAY,
-            0,
-            &[Selection::default()],
-            false,
-        )?;
+        let (net, _) = scorer.score(&p.data, view.seat.unwrap_or(0), PLAY, 0, &[], false)?;
         Ok(net)
     }
 

@@ -13,7 +13,7 @@
 //! priors come from that opponent's view of the world, and worker threads share the tree
 //! with a virtual loss on paths in flight (one thread searches exactly as TGG does).
 
-use crate::oracle::{Native, Net, Oracle, Scorer};
+use crate::oracle::{Native, Net, Scorer};
 use crate::policy::{Expansion, Policy};
 use crate::tables::Tables;
 use crate::world::{StateDir, WorldSource};
@@ -22,10 +22,11 @@ use dominion_agent::{AgentView, Answer, Determinizer, FromViewError, Table, map_
 use dominion_engine::PlayerId;
 use rand::SeedableRng;
 use rand::rngs::StdRng;
+use serde::Serialize;
 use std::collections::HashMap;
-use std::hash::{DefaultHasher, Hash, Hasher};
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::hash::BuildHasher;
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Instant;
 
 /// `MCTSConfig` as `DomAIInitOne` sets it for Hard in a two-player game.
@@ -40,6 +41,8 @@ pub struct Config {
     pub prune: f32,
     /// 0x4c: weight of asinh(score) in a position's utility.
     pub score_weight: f32,
+    /// Seeds the sampled worlds, for searches that can be repeated (on one thread).
+    pub seed: Option<u64>,
 }
 
 pub const HARD: Config = Config {
@@ -48,6 +51,7 @@ pub const HARD: Config = Config {
     c_init: 0.8218,
     prune: 4.0,
     score_weight: 0.6,
+    seed: None,
 };
 
 const PRUNE_BUDGET: f32 = 0.35;
@@ -65,6 +69,9 @@ const LATER_TURN_HINTS: [u32; 4] = [3, 7, 9, 12];
 const WAY: u32 = 24;
 const MAX_CHAIN: usize = 400;
 const MAX_NODES: usize = 1_000_000;
+/// Tables one search keeps to pass through again, in bytes. Past it, simulations play
+/// their answers again.
+const MAX_KEPT: usize = 2 << 30;
 
 type Values = [f32; 2];
 type TurnKey = (Option<u32>, Option<u8>, Option<String>);
@@ -93,8 +100,15 @@ struct Node {
     inflight: u32,
     proven: u32,
     edges: Vec<Edge>,
-    /// By the options a world offers here: the edges they allow and each one's indices.
-    variants: HashMap<u64, Vec<(usize, Vec<u32>)>>,
+    /// By the options a world offers here.
+    variants: HashMap<u64, Variant>,
+}
+
+struct Variant {
+    /// The edges the options allow and each one's indices.
+    allowed: Vec<(usize, Vec<u32>)>,
+    priors: Vec<f32>,
+    max_prior: f32,
 }
 
 #[derive(Default)]
@@ -158,31 +172,27 @@ fn softmax(logits: &[f32]) -> Vec<f32> {
     exps.iter().map(|e| e / total).collect()
 }
 
-fn hash_of(parts: &[&str]) -> u64 {
-    let mut h = DefaultHasher::new();
-    parts.hash(&mut h);
-    h.finish()
+fn hash_of(parts: &impl Serialize) -> Result<u64> {
+    Ok(foldhash::quality::FixedState::default().hash_one(serde_json::to_vec(parts)?))
 }
 
+/// `seat`'s view, without the log or the decision's id: what tells positions apart.
 fn view_of(table: &Table, seat: PlayerId) -> AgentView {
-    table.view_from(seat, table.game().log().len())
+    let mut view = table.view_from(seat, table.game().log().len());
+    if let Some(d) = view.decision.as_mut() {
+        d.id.clear();
+    }
+    view
 }
 
 /// What the searcher knows at a decision, and who decides what: the node's key.
 fn node_key(searcher: &AgentView, deciding: &AgentView) -> Result<u64> {
-    let mut mine = searcher.clone();
-    if let Some(d) = mine.decision.as_mut() {
-        d.id.clear();
-    }
     let theirs = match (&deciding.decision, deciding.seat == searcher.seat) {
-        (_, true) => String::new(),
-        (Some(d), false) => format!(
-            "{:?} {} {} {} {:?}",
-            deciding.seat, d.kind, d.purpose, d.prompt, d.source
-        ),
+        (_, true) => None,
+        (Some(d), false) => Some((deciding.seat, &d.kind, &d.purpose, &d.prompt, &d.source)),
         (None, false) => bail!("the deciding seat has no decision"),
     };
-    Ok(hash_of(&[&serde_json::to_string(&mine)?, &theirs]))
+    hash_of(&(searcher, theirs))
 }
 
 /// The options a world offers at a decision.
@@ -191,11 +201,7 @@ fn variant_key(deciding: &AgentView) -> Result<u64> {
         .decision
         .as_ref()
         .ok_or_else(|| anyhow!("no decision"))?;
-    Ok(hash_of(&[
-        &serde_json::to_string(&d.groups)?,
-        &serde_json::to_string(&d.options)?,
-        &format!("{:?} {:?}", d.min, d.max),
-    ]))
+    hash_of(&(&d.groups, &d.options, d.min, d.max))
 }
 
 fn turn_of(view: &AgentView) -> TurnKey {
@@ -237,7 +243,14 @@ impl Tree {
             };
             allowed.push((e, indices.clone()));
         }
-        node.variants.insert(sig, allowed);
+        let logits: Vec<f32> = allowed.iter().map(|(e, _)| node.edges[*e].logit).collect();
+        let priors = softmax(&logits);
+        let variant = Variant {
+            max_prior: priors.iter().cloned().fold(f32::NEG_INFINITY, f32::max),
+            allowed,
+            priors,
+        };
+        node.variants.insert(sig, variant);
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -276,13 +289,14 @@ impl Tree {
     /// into the node's edges.
     fn select(&self, n: usize, sig: u64, depth: usize, root_turn: &TurnKey, cfg: &Config) -> usize {
         let node = &self.nodes[n];
-        let allowed = &node.variants[&sig];
-        let logits: Vec<f32> = allowed.iter().map(|(e, _)| node.edges[*e].logit).collect();
-        let priors = softmax(&logits);
-        let max_prior = priors.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+        let Variant {
+            allowed,
+            priors,
+            max_prior,
+        } = &node.variants[&sig];
         let visited_mass: f32 = allowed
             .iter()
-            .zip(&priors)
+            .zip(priors)
             .filter(|((e, _), _)| node.edges[*e].visits > 0)
             .map(|(_, p)| p)
             .sum();
@@ -293,7 +307,7 @@ impl Tree {
         let scale = parent.sqrt() * (cfg.c_init + ((parent + cfg.c_base + 1.0) / cfg.c_base).ln());
         let searcher_node = node.seat == self.searcher;
         let mut best = (usize::MAX, -999.0f32);
-        for ((e, _), &p) in allowed.iter().zip(&priors) {
+        for ((e, _), &p) in allowed.iter().zip(priors) {
             let edge = &node.edges[*e];
             if depth == 0 && edge.pruned {
                 continue;
@@ -302,7 +316,7 @@ impl Tree {
                 p
             } else {
                 let mut q = if edge.visits == 0 {
-                    if p < max_prior {
+                    if p < *max_prior {
                         fpu
                     } else {
                         node.mean[node.seat]
@@ -416,7 +430,36 @@ impl Tree {
 }
 
 struct Worker {
-    oracle: Oracle,
+    scorer: Box<dyn Scorer + Send>,
+}
+
+/// Where a world got to in the tree. The same answers always lead it to the same place,
+/// so later simulations in that world pass through without playing them again.
+enum Place {
+    Decision(Box<Decision>),
+    /// The game ended, at this node.
+    End(usize),
+}
+
+struct Decision {
+    table: Table,
+    seat: PlayerId,
+    node: usize,
+    /// The node's variant this world offers.
+    sig: u64,
+    /// Where each edge taken so far led.
+    next: Mutex<HashMap<usize, Arc<Place>>>,
+}
+
+impl Place {
+    /// About how many bytes it takes: a table is mostly its log, which grows all game
+    /// and doubles its room when a copy is added to.
+    fn size(&self) -> usize {
+        match self {
+            Place::Decision(d) => 50_000 + 2 * size_of_val(d.table.game().log()),
+            Place::End(_) => 0,
+        }
+    }
 }
 
 /// What one search shares among its threads.
@@ -428,7 +471,10 @@ struct Run<'a> {
     root: usize,
     root_key: u64,
     root_turn: TurnKey,
-    worlds: Vec<OnceLock<Result<Table, String>>>,
+    /// Where each sampled world starts, or none if that isn't the decision searched.
+    worlds: Vec<OnceLock<Option<Arc<Place>>>>,
+    /// About how many bytes the places kept take.
+    kept: AtomicUsize,
     started: AtomicU32,
     stop: AtomicBool,
     target: u32,
@@ -444,14 +490,11 @@ enum Step {
 
 impl Run<'_> {
     fn world(&self, i: usize) -> Result<Table> {
-        let slot = &self.worlds[i % self.worlds.len()];
-        let w = slot.get_or_init(|| {
-            let mut rng = StdRng::from_os_rng();
-            self.source
-                .sample(self.seat, &mut rng)
-                .map_err(|e| format!("{e:#}"))
-        });
-        w.clone().map_err(|e| anyhow!(e))
+        let mut rng = match self.cfg.seed {
+            Some(seed) => StdRng::seed_from_u64(seed ^ (i % self.worlds.len()) as u64),
+            None => StdRng::from_os_rng(),
+        };
+        self.source.sample(self.seat, &mut rng)
     }
 
     /// Prunes root answers that can no longer catch the most visited one and says
@@ -502,8 +545,7 @@ impl Run<'_> {
                     None => return Ok(()),
                 }
             };
-            let world = self.world(i as usize)?;
-            match self.simulate(w, policy, world)? {
+            match self.simulate(w, policy, i as usize)? {
                 Step::Done => {}
                 Step::Mismatch => {
                     if self.mismatches.fetch_add(1, Ordering::SeqCst) > 2 * WORLDS as u32 {
@@ -517,63 +559,111 @@ impl Run<'_> {
 
     /// One simulation: down the tree in this world to a node not yet in it (or the
     /// end of the game), which is evaluated and backed up.
-    fn simulate(&self, w: &mut Worker, policy: &mut Policy, mut table: Table) -> Result<Step> {
-        let searcher = PlayerId(self.seat as u8);
+    fn simulate(&self, w: &mut Worker, policy: &mut Policy, world: usize) -> Result<Step> {
         let mut path: Vec<(usize, usize)> = Vec::new();
-        let result = self.descend(w, policy, &mut table, searcher, &mut path);
+        let result = self.descend(w, policy, world, &mut path);
         let mut tree = self.tree.lock().unwrap();
-        match result {
-            Ok(Some(leaf)) => {
-                tree.backup(&path, leaf);
-                Ok(Step::Done)
-            }
-            Ok(None) => {
-                for &(n, e) in &path {
-                    tree.nodes[n].inflight -= 1;
-                    tree.nodes[n].edges[e].inflight -= 1;
-                }
-                Ok(Step::Mismatch)
-            }
-            Err(err) => {
-                for &(n, e) in &path {
-                    tree.nodes[n].inflight -= 1;
-                    tree.nodes[n].edges[e].inflight -= 1;
-                }
-                Err(err)
-            }
+        if let Ok(Some(leaf)) = result {
+            tree.backup(&path, leaf);
+            return Ok(Step::Done);
         }
+        for &(n, e) in &path {
+            tree.nodes[n].inflight -= 1;
+            tree.nodes[n].edges[e].inflight -= 1;
+        }
+        result.map(|_| Step::Mismatch)
     }
 
     fn descend(
         &self,
         w: &mut Worker,
         policy: &mut Policy,
-        table: &mut Table,
-        searcher: PlayerId,
+        world: usize,
         path: &mut Vec<(usize, usize)>,
     ) -> Result<Option<usize>> {
-        let mut passes = 0;
+        let root = &self.worlds[world % self.worlds.len()];
+        let mut place = match root.get() {
+            Some(place) => place.clone(),
+            None => {
+                let place = self
+                    .settle(w, policy, self.world(world)?, true)?
+                    .map(|(place, _)| place);
+                root.get_or_init(|| place).clone()
+            }
+        };
         loop {
-            if let Some((values, proven)) = ending(table, self.seat, &self.cfg) {
-                let sv = view_of(table, searcher);
-                let key = hash_of(&["end", &serde_json::to_string(&sv)?]);
+            let here = match place.as_deref() {
+                None => return Ok(None),
+                Some(Place::End(n)) => {
+                    self.tree.lock().unwrap().nodes[*n].visits += 1;
+                    return Ok(Some(*n));
+                }
+                Some(Place::Decision(here)) => here,
+            };
+            let (e, indices) = {
+                let mut tree = self.tree.lock().unwrap();
+                let n = here.node;
+                let e = tree.select(n, here.sig, path.len(), &self.root_turn, &self.cfg);
+                let indices = tree.nodes[n].variants[&here.sig]
+                    .allowed
+                    .iter()
+                    .find(|(x, _)| *x == e)
+                    .map(|(_, ix)| ix.clone())
+                    .ok_or_else(|| anyhow!("the chosen answer isn't allowed here"))?;
+                tree.nodes[n].inflight += 1;
+                tree.nodes[n].edges[e].inflight += 1;
+                path.push((n, e));
+                (e, indices)
+            };
+            let reached = here.next.lock().unwrap().get(&e).cloned();
+            if reached.is_some() {
+                place = reached;
+                continue;
+            }
+            let mut table = here.table.clone();
+            answer(&mut table, here.seat, indices)?;
+            let Some((next, leaf)) = self.settle(w, policy, table, false)? else {
+                return Ok(None);
+            };
+            if self.kept.load(Ordering::Relaxed) < MAX_KEPT {
+                self.kept.fetch_add(next.size(), Ordering::Relaxed);
+                here.next.lock().unwrap().insert(e, next.clone());
+            }
+            if leaf && let Place::Decision(next) = &*next {
+                return Ok(Some(next.node));
+            }
+            place = Some(next);
+        }
+    }
+
+    /// Steps through decisions with one answer to the next with more, or the end of the
+    /// game, and finds or makes its node; whether the network just valued it. None if
+    /// this world's `root` isn't the decision searched.
+    fn settle(
+        &self,
+        w: &mut Worker,
+        policy: &mut Policy,
+        mut table: Table,
+        root: bool,
+    ) -> Result<Option<(Arc<Place>, bool)>> {
+        let searcher = PlayerId(self.seat as u8);
+        for passes in 0..=MAX_CHAIN {
+            if let Some((values, proven)) = ending(&table, self.seat, &self.cfg) {
+                let sv = view_of(&table, searcher);
+                let key = hash_of(&("end", &sv))?;
                 let mut tree = self.tree.lock().unwrap();
                 let n = tree.insert(key, self.seat, turn_of(&sv), None, true, values, proven);
-                tree.nodes[n].visits += 1;
-                return Ok(Some(n));
+                return Ok(Some((Arc::new(Place::End(n)), false)));
             }
             let d = table
                 .deciding()
                 .ok_or_else(|| anyhow!("no decision and no outcome"))?;
-            let sv = view_of(table, searcher);
-            let dv = if d == searcher {
-                sv.clone()
-            } else {
-                view_of(table, d)
-            };
-            let key = node_key(&sv, &dv)?;
-            let sig = variant_key(&dv)?;
-            if path.is_empty() && passes == 0 && key != self.root_key {
+            let sv = view_of(&table, searcher);
+            let theirs = (d != searcher).then(|| view_of(&table, d));
+            let dv = theirs.as_ref().unwrap_or(&sv);
+            let key = node_key(&sv, dv)?;
+            let sig = variant_key(dv)?;
+            if root && passes == 0 && key != self.root_key {
                 return Ok(None);
             }
             let (known, pass) = {
@@ -586,16 +676,12 @@ impl Run<'_> {
                 (known, pass)
             };
             if let Some(indices) = pass {
-                passes += 1;
-                if passes > MAX_CHAIN {
-                    bail!("no branching decision within the chain limit");
-                }
-                answer(table, d, indices)?;
+                answer(&mut table, d, indices)?;
                 continue;
             }
             let exp = match known {
                 Some((_, true)) => None,
-                _ => Some(policy.expand(&dv, &mut w.oracle)),
+                _ => Some(policy.expand(dv, w.scorer.as_mut())),
             };
             if let Some(exp) = &exp
                 && exp.candidates.len() < 2
@@ -610,57 +696,46 @@ impl Run<'_> {
                     .unwrap()
                     .passes
                     .insert((key, sig), indices.clone());
-                passes += 1;
-                if passes > MAX_CHAIN {
-                    bail!("no branching decision within the chain limit");
-                }
-                answer(table, d, indices)?;
+                answer(&mut table, d, indices)?;
                 continue;
             }
-            let leaf_values = match (known, &exp) {
+            let values = match (known, &exp) {
                 (None, Some(exp)) => {
                     let net = match (d == searcher, exp.net) {
                         (true, Some(net)) => net,
-                        _ => policy.values(&sv, &mut w.oracle)?,
+                        _ => policy.values(&sv, w.scorer.as_mut())?,
                     };
                     Some(utility(&net, &self.cfg))
                 }
                 _ => None,
             };
             let mut tree = self.tree.lock().unwrap();
-            let n = match (tree.index.get(&key).copied(), leaf_values) {
-                (Some(n), _) => n,
-                (None, Some(values)) => {
-                    let exp = exp.as_ref().unwrap();
+            let node = match (tree.index.get(&key).copied(), values, &exp) {
+                // Another thread may have made this node while this one valued it.
+                (Some(n), _, _) => n,
+                (None, Some(values), Some(exp)) => {
                     let n =
-                        tree.insert(key, d.index(), turn_of(&dv), exp.hint, false, values, false);
-                    tree.add_variant(n, sig, exp);
+                        tree.insert(key, d.index(), turn_of(dv), exp.hint, false, values, false);
                     tree.evals += 1;
                     tree.nodes[n].visits = 1;
-                    return Ok(Some(n));
+                    n
                 }
-                (None, None) => bail!("a node left the tree"),
+                _ => bail!("a node left the tree"),
             };
             if let Some(exp) = &exp {
-                tree.add_variant(n, sig, exp);
+                tree.add_variant(node, sig, exp);
             }
-            if leaf_values.is_some() {
-                // Another thread made this node while this one evaluated it.
-                return Ok(Some(n));
-            }
-            let e = tree.select(n, sig, path.len(), &self.root_turn, &self.cfg);
-            let indices = tree.nodes[n].variants[&sig]
-                .iter()
-                .find(|(x, _)| *x == e)
-                .map(|(_, ix)| ix.clone())
-                .ok_or_else(|| anyhow!("the chosen answer isn't allowed here"))?;
-            tree.nodes[n].inflight += 1;
-            tree.nodes[n].edges[e].inflight += 1;
-            path.push((n, e));
             drop(tree);
-            passes = 0;
-            answer(table, d, indices)?;
+            let place = Place::Decision(Box::new(Decision {
+                table,
+                seat: d,
+                node,
+                sig,
+                next: Mutex::default(),
+            }));
+            return Ok(Some((Arc::new(place), values.is_some())));
         }
+        bail!("no branching decision within the chain limit")
     }
 }
 
@@ -668,6 +743,7 @@ pub struct Search {
     pub cfg: Config,
     pub verbose: bool,
     threads: usize,
+    emulated: bool,
     state: Option<StateDir>,
     native: Native,
     workers: Vec<Worker>,
@@ -677,6 +753,8 @@ pub struct Search {
 
 pub struct Stats {
     pub overridden: bool,
+    /// Network evaluations the search added to its tree.
+    pub evals: u64,
 }
 
 impl Search {
@@ -685,12 +763,14 @@ impl Search {
         state: Option<StateDir>,
         cfg: Config,
         threads: usize,
+        emulated: bool,
         verbose: bool,
     ) -> Search {
         Search {
             cfg,
             verbose,
             threads: threads.max(1),
+            emulated,
             state,
             native,
             workers: Vec::new(),
@@ -794,7 +874,7 @@ impl Search {
         }
         while self.workers.len() < self.threads {
             self.workers.push(Worker {
-                oracle: Oracle::start(&self.native)?,
+                scorer: self.native.scorer(self.emulated)?,
             });
         }
         let tree_lock = &self.trees[&(game.to_string(), seat)];
@@ -822,7 +902,7 @@ impl Search {
             let max_iterations = (3 * (total - visits)).max(0);
             (n, target.max(0) as u32, max_iterations as u32, tree.evals)
         };
-        let run = Run {
+        let mut run = Run {
             cfg: self.cfg,
             tree: tree_lock,
             source: &source,
@@ -831,6 +911,7 @@ impl Search {
             root_key,
             root_turn: turn_of(&rv),
             worlds: (0..WORLDS).map(|_| OnceLock::new()).collect(),
+            kept: AtomicUsize::new(0),
             started: AtomicU32::new(0),
             stop: AtomicBool::new(false),
             target,
@@ -864,12 +945,15 @@ impl Search {
                 })
                 .collect()
         });
+        // Freeing every world's tables takes a while, and the answer needn't wait for it.
+        let worlds = std::mem::take(&mut run.worlds);
+        std::thread::spawn(move || drop(worlds));
         for r in results {
             r?;
         }
         let tree = tree_lock.lock().unwrap();
         let node = &tree.nodes[root];
-        let allowed = &node.variants[&sig];
+        let allowed = &node.variants[&sig].allowed;
         let best = extract_best(node, allowed, seat);
         let answer = allowed
             .iter()
@@ -886,13 +970,7 @@ impl Search {
                 .iter()
                 .map(|o| (o.index, o.label.as_str()))
                 .collect();
-            let priors = softmax(
-                &allowed
-                    .iter()
-                    .map(|(e, _)| node.edges[*e].logit)
-                    .collect::<Vec<_>>(),
-            );
-            let mut top: Vec<_> = allowed.iter().zip(priors).collect();
+            let mut top: Vec<_> = allowed.iter().zip(&node.variants[&sig].priors).collect();
             top.sort_by_key(|((e, _), _)| std::cmp::Reverse(node.edges[*e].visits));
             let text: Vec<String> = top
                 .iter()
@@ -928,6 +1006,7 @@ impl Search {
             policy.count_pub("search world mismatches");
         }
         let overridden = answer != prior_best;
+        let evals = tree.evals - evals_at_start;
         let final_answer = if from_view {
             match map_answer_to_view(engine_decision, decision, &answer) {
                 Some(mapped) => mapped,
@@ -939,7 +1018,7 @@ impl Search {
         } else {
             answer
         };
-        Ok(Some((final_answer, Stats { overridden })))
+        Ok(Some((final_answer, Stats { overridden, evals })))
     }
 }
 
@@ -1075,7 +1154,7 @@ mod tests {
             visit(&mut tree, &[(root, 0)], good);
         }
         visit(&mut tree, &[(root, 2)], won);
-        let allowed = &tree.nodes[root].variants[&0];
+        let allowed = &tree.nodes[root].variants[&0].allowed;
         assert_eq!(extract_best(&tree.nodes[root], allowed, 0), 2);
     }
 

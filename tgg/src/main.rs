@@ -2,7 +2,10 @@
 //! over Arena's own engine.
 
 mod arena;
+mod check;
 mod encode;
+mod lanes;
+mod net;
 mod oracle;
 mod policy;
 mod search;
@@ -12,7 +15,7 @@ mod world;
 use anyhow::{Context, Result, bail};
 use arena::{Arena, Refused};
 use clap::{Args, Parser, Subcommand};
-use oracle::{Native, Oracle, Scorer, Selection};
+use oracle::{Native, Scorer, Selection};
 use policy::Policy;
 use search::Search;
 use serde_json::{Value, json};
@@ -45,10 +48,14 @@ struct BotArgs {
     /// 0: policy only
     #[arg(long, global = true, default_value_t = 0)]
     search_iterations: u32,
-    /// Threads sharing the search tree, one network process each (1 searches exactly as
-    /// TGG does; more add a virtual loss to paths in flight)
+    /// Threads sharing the search tree (1 searches exactly as TGG does; more add a
+    /// virtual loss to paths in flight)
     #[arg(long, global = true, default_value_t = 8)]
     search_threads: usize,
+    /// Run the library's own network code under qemu-arm, one process a thread, instead
+    /// of the Rust port
+    #[arg(long, global = true)]
+    emulated: bool,
     /// Optional Arena server state directory, or host:/path to read it over ssh
     #[arg(long, global = true)]
     state_dir: Option<String>,
@@ -105,8 +112,26 @@ enum Cmd {
         #[arg(long, num_args = 0..)]
         sets: Vec<String>,
     },
-    /// Check the card table against the library's catalogue
-    Check,
+    /// Check the card table and the network against the library
+    Check {
+        /// Random games to take positions from
+        #[arg(long, default_value_t = 40)]
+        games: u64,
+    },
+    /// Time the search over decisions of seeded random games
+    Bench {
+        /// Seed of the first game
+        #[arg(long, default_value_t = 100)]
+        first: u64,
+        #[arg(long, default_value_t = 4)]
+        games: u64,
+        /// Search every n-th decision
+        #[arg(long, default_value_t = 10)]
+        every: usize,
+        /// Seed the sampled worlds, so one thread repeats itself
+        #[arg(long)]
+        seed: Option<u64>,
+    },
     /// Compare the requests this port sends the network with recorded ones (JSON lines)
     Parity { file: PathBuf },
     /// Replay a finished saved game (`<state dir>/<id>.json`) and print, at each of a
@@ -117,7 +142,7 @@ enum Cmd {
 struct Bot {
     tables: &'static Tables,
     policy: Policy<'static>,
-    oracle: Oracle,
+    scorer: Box<dyn Scorer + Send>,
     search: Option<Search>,
 }
 
@@ -136,20 +161,27 @@ impl Bot {
                     ..search::HARD
                 },
                 args.search_threads,
+                args.emulated,
                 args.verbose,
             ))
         };
         Ok(Bot {
             tables,
             policy: Policy::new(tables, args.verbose),
-            oracle: Oracle::start(&native)?,
+            scorer: native.scorer(args.emulated)?,
             search,
         })
     }
 
     fn decide(&mut self, game: &str, view: &dominion_agent::AgentView) -> Vec<u32> {
         if let Some(search) = self.search.as_mut() {
-            match search.choose(self.tables, &mut self.policy, &mut self.oracle, game, view) {
+            match search.choose(
+                self.tables,
+                &mut self.policy,
+                self.scorer.as_mut(),
+                game,
+                view,
+            ) {
                 Ok(Some((answer, stats))) => {
                     self.policy.count_pub("search decisions");
                     if stats.overridden {
@@ -167,7 +199,7 @@ impl Bot {
                 }
             }
         }
-        self.policy.answer(view, &mut self.oracle)
+        self.policy.answer(view, self.scorer.as_mut())
     }
 
     fn play(
@@ -452,7 +484,7 @@ fn review(args: &BotArgs, file: &PathBuf, seat: u8) -> Result<()> {
     use dominion_engine::PlayerId;
     let tables: &'static Tables = Box::leak(Box::new(Tables::load()?));
     let mut policy = Policy::new(tables, false);
-    let mut oracle = Oracle::start(&Native::new(args.work.clone()))?;
+    let mut scorer = Native::new(args.work.clone()).scorer(args.emulated)?;
     let mut saved: Value = serde_json::from_slice(&std::fs::read(file)?)?;
     let mut table = saved.get_mut("table").map(Value::take).unwrap_or(saved);
     table["recorder"] = Value::Null;
@@ -467,7 +499,7 @@ fn review(args: &BotArgs, file: &PathBuf, seat: u8) -> Result<()> {
             .map_err(|e| anyhow::anyhow!("{e}"))?;
         if at.deciding() == Some(seat) {
             let view = at.view_from(seat, at.game().log().len());
-            let exp = policy.expand(&view, &mut oracle);
+            let exp = policy.expand(&view, scorer.as_mut());
             if exp.candidates.len() > 1 {
                 let d = view.decision.as_ref().unwrap();
                 let labels: BTreeMap<u32, &str> = d
@@ -532,12 +564,34 @@ fn review(args: &BotArgs, file: &PathBuf, seat: u8) -> Result<()> {
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match &cli.command {
-        Cmd::Check => {
+        Cmd::Check { games } => {
             let tables = Tables::load()?;
-            Native::new(cli.bot.work.clone()).check_catalog(&tables)?;
+            let native = Native::new(cli.bot.work.clone());
+            native.check_catalog(&tables)?;
             println!("{} cards match the library's catalogue", tables.cards.len());
-            Ok(())
+            check::network(&tables, &native, *games)
         }
+        Cmd::Bench {
+            first,
+            games,
+            every,
+            seed,
+        } => check::bench(
+            &Tables::load()?,
+            &Native::new(cli.bot.work.clone()),
+            check::Bench {
+                config: search::Config {
+                    iterations: cli.bot.search_iterations,
+                    seed: *seed,
+                    ..search::HARD
+                },
+                threads: cli.bot.search_threads,
+                emulated: cli.bot.emulated,
+                first: *first,
+                games: *games,
+                every: *every,
+            },
+        ),
         Cmd::Parity { file } => parity(file),
         Cmd::Review { file, seat } => review(&cli.bot, file, *seat),
         Cmd::Match { .. } => run_match(&cli.bot, &cli.command),
